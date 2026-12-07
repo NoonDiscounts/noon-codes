@@ -71,7 +71,7 @@ nav a:hover{background:#eef2fb;color:var(--navy)}
 .side-col{position:sticky;top:90px}
 .codes-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
-.filter{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 15px;min-height:38px;cursor:pointer;font:inherit;font-size:14px;white-space:nowrap}
+.filter{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 15px;min-height:44px;cursor:pointer;font:inherit;font-size:14px;white-space:nowrap}
 .filter:hover{border-color:var(--brand)}
 .filter.is-active{background:var(--navy);color:#fff;border-color:var(--navy)}
 .cards{display:flex;flex-direction:column;gap:12px;margin-top:12px}
@@ -229,3 +229,10 @@ nav a{padding:6px 8px;font-size:14px}
 }
 #heroTicket{min-height:260px}
 #cards{min-height:640px}
+
+.page-main .cards{margin:14px 0 6px}
+.page-main .crumbs{color:var(--muted)}
+.page-main .crumbs a{color:var(--navy)}
+.seo-body h3{margin:18px 0 6px;color:var(--navy)}
+.notfound-links{list-style:none;padding:0;display:grid;gap:10px;max-width:520px}
+.notfound-links a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--navy);font-weight:600}

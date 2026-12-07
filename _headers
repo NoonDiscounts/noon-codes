@@ -15,6 +15,7 @@
   Access-Control-Allow-Origin: *
 /codes.json
   Access-Control-Allow-Origin: *
+  Cache-Control: no-cache
 /index.md
   Content-Type: text/markdown; charset=utf-8
 /auth.md
@@ -22,3 +23,18 @@
 /.well-known/ard.json
   Content-Type: application/json
   Access-Control-Allow-Origin: *
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+/style.css
+  Cache-Control: public, max-age=86400
+/app.js
+  Cache-Control: public, max-age=86400
+/logos/*
+  Cache-Control: public, max-age=604800
+/og-image.png
+  Cache-Control: public, max-age=604800
+/logo.svg
+  Cache-Control: public, max-age=604800

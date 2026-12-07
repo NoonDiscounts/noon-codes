@@ -1,7 +1,7 @@
 /* ====== المتاجر ======
    links: روابط المتاجر المعتمدة في هذا الموقع. about: نبذة قصيرة. */
 const LOGOS = {"noon-egypt": "logos/noon.webp", "noon-ksa-uae": "logos/noon.webp", "noon-gcc": "logos/noon.webp", "defacto": "logos/defacto.svg", "namshi": "logos/namshi.svg", "mumzworld": "logos/mumzworld.svg"};
-const logoImg = (slug, cls = "ava") => `<img class="${cls}" src="${LOGOS[slug] || "logo.svg"}" alt="" width="48" height="48" loading="lazy" decoding="async">`;
+const logoImg = (slug, cls = "ava") => `<img class="${cls}" src="${LOGOS[slug] || "logo.svg"}" alt="شعار ${STORES[slug]?.name || "المتجر"}" width="48" height="48" loading="lazy" decoding="async">`;
 const STORES = {
   "noon-egypt":   { name: "نون مصر", color: "#c2410c", about: "منصة تسوق إلكتروني متاحة في مصر، تضم الإلكترونيات والموضة والمنزل والمزيد.",
     links: [{ label: "نون مصر", url: "https://www.noon.com/egypt-ar/" }] },
