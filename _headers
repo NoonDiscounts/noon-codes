@@ -16,8 +16,10 @@
 /codes.json
   Access-Control-Allow-Origin: *
   Cache-Control: no-cache
+  X-Robots-Tag: noindex
 /index.md
   Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
 /auth.md
   Content-Type: text/markdown; charset=utf-8
 /.well-known/ard.json
