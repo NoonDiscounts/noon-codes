@@ -2,7 +2,7 @@
   "entries": [
     {
       "identifier": "urn:air:noon-codes:coupons:mcp-server",
-      "displayName": "Tawfeer Hub Coupons MCP Server",
+      "displayName": "CodeCheck Coupons MCP Server",
       "type": "application/mcp-server-card+json",
       "url": "https://noon-codes.com/.well-known/mcp/server-card.json",
       "capabilities": ["get-coupon-codes"],

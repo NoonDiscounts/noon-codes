@@ -3,9 +3,9 @@ name: tawfeer-coupons
 description: Get active discount codes for Noon Egypt, Noon KSA/UAE, DeFacto, Namshi and Mumzworld
 ---
 
-# Tawfeer Coupons
+# CodeCheck Coupons
 
-Get active discount codes from موقع توفير هب.
+Get active discount codes from موقع كود تشيك.
 
 ## Data source
 
