@@ -2,7 +2,7 @@
   "serverInfo": {
     "name": "tawfeer-hub-coupons",
     "version": "1.0.0",
-    "description": "Tawfeer Hub coupon codes - Noon Egypt, Noon KSA/UAE, DeFacto, Namshi, Mumzworld",
+    "description": "CodeCheck coupon codes - Noon Egypt, Noon KSA/UAE, DeFacto, Namshi, Mumzworld",
     "websiteUrl": "https://noon-codes.com/"
   },
   "endpoint": "https://noon-codes.com/mcp",
