@@ -1,11 +1,12 @@
 /* ====== المتاجر ======
    links: روابط المتاجر المعتمدة في هذا الموقع. about: نبذة قصيرة. */
+const LOGOS = {"noon-egypt": "logos/noon.png", "noon-ksa-uae": "logos/noon.png", "noon-gcc": "logos/noon.png", "defacto": "logos/defacto.svg", "namshi": "logos/namshi.svg", "mumzworld": "logos/mumzworld.svg"};
 const MARKS = {"noon-egypt": "نو", "noon-ksa-uae": "نو", "noon-gcc": "نو", "defacto": "دي", "namshi": "نم", "mumzworld": "مم"};
-const logoImg = slug => `<span class="ava-mark" style="background:${STORES[slug]?.color || "#1c1c1c"}" aria-hidden="true">${MARKS[slug] || "كو"}</span>`;
+const logoImg = slug => `<span class="logo-tile" style="--mark:${STORES[slug]?.mark || "#1c1c1c"}"><span class="ava-mark" aria-hidden="true">${MARKS[slug] || "؟"}</span><img src="${LOGOS[slug] || "logo.svg"}" alt="شعار ${STORES[slug]?.name || "المتجر"}" width="44" height="44" loading="lazy" decoding="async" onerror="this.remove()"></span>`;
 const STORES = {
-  "noon-egypt":   { name: "نون مصر", color: "#c2410c", about: "منصة تسوق إلكتروني متاحة في مصر، تضم الإلكترونيات والموضة والمنزل والمزيد.",
+  "noon-egypt":   { accent: "#feee00", ink: "#1c1c1c", mark: "#1c1c1c", name: "نون مصر", color: "#c2410c", about: "منصة تسوق إلكتروني متاحة في مصر، تضم الإلكترونيات والموضة والمنزل والمزيد.",
     links: [{ label: "نون مصر", url: "https://www.noon.com/egypt-ar/" }] },
-  "noon-ksa-uae": { name: "نون السعودية والإمارات", color: "#c2410c", about: "نون في السعودية والإمارات. اختر الدولة الصحيحة قبل استخدام الكود.",
+  "noon-ksa-uae": { accent: "#feee00", ink: "#1c1c1c", mark: "#1c1c1c", name: "نون السعودية والإمارات", color: "#c2410c", about: "نون في السعودية والإمارات. اختر الدولة الصحيحة قبل استخدام الكود.",
     links: [{ label: "نون السعودية", url: "https://www.noon.com/saudi-ar/" }, { label: "نون الإمارات", url: "https://www.noon.com/uae-ar/" }] },
   "noon-gcc":     { name: "نون الخليج", color: "#c2410c", about: "أكواد مخصصة لمتجر نون في دول الخليج.",
     links: [{ label: "نون السعودية", url: "https://www.noon.com/saudi-ar/" }, { label: "نون الإمارات", url: "https://www.noon.com/uae-ar/" }] },
@@ -51,7 +52,7 @@ function storeCard(slug) {
   const s = STORES[slug], n = allCodes.filter(c => codeStores(c).includes(slug)).length;
   const b = document.createElement("button");
   b.className = "store-card"; b.type = "button";
-  b.style.setProperty("--store", s.color);
+  b.style.setProperty("--accent", s.accent); b.style.setProperty("--accent-ink", s.ink); b.style.setProperty("--mark", s.mark);
   b.innerHTML = `${logoImg(slug)}<span><strong>${esc(s.name)}</strong><small>${n} كود</small></span>`;
   b.addEventListener("click", () => { setStore(slug); $("codes").scrollIntoView({ behavior: "smooth" }); });
   return b;
@@ -69,12 +70,12 @@ function setStore(slug, scrollSync = true) {
   });
   const s = STORES[slug];
   $("codesTitle").textContent = s ? `أكواد خصم ${s.name}` : "كل أكواد الخصم";
-  document.title = s ? `أكواد خصم ${s.name} 2026 | كود تشيك` : BASE_TITLE;
+  document.title = s ? `أكواد خصم ${s.name} 2026 | توفير هب` : BASE_TITLE;
   $("pageTitle").textContent = s ? `أكواد خصم ${s.name}` : BASE_H1;
   $("aboutTitle").textContent = s ? `عن ${s.name}` : "عن المتاجر";
   $("aboutText").textContent = s ? s.about : "اختر متجرًا من القائمة لعرض معلومات سريعة عنه.";
   const a = $("aboutLink");
-  if (s) { a.hidden = false; a.href = s.links[0].url; a.style.setProperty("--store", s.color); } else a.hidden = true;
+  if (s) { a.hidden = false; a.href = s.links[0].url; a.style.setProperty("--accent", s.accent); a.style.setProperty("--accent-ink", s.ink); a.style.setProperty("--mark", s.mark); } else a.hidden = true;
   render();
 }
 
@@ -96,20 +97,13 @@ function storeButtons(c) {
   }).join("");
 }
 
-function cardHTML(c, s) {
-  const ver = c.verified ? `<span class="ver"><svg class="ic" width="20" height="20"><use href="#i-check"/></svg>${verLabel(c)}</span>` : "";
+function rowHTML(c, s) {
   return `
-    ${logoImg(c.store)}
-    <div class="c-body">
-      <div class="c-meta"><span class="badge">${esc(s?.name || c.store)}</span>${ver}</div>
-      ${c.discount ? `<div class="chip">${esc(c.discount)}</div>` : ""}
-      <h3>${esc(c.title)}</h3>
-      <p>${esc(c.description)}${c.terms ? ` <span class="muted">(${esc(c.terms)})</span>` : ""}</p>
-    </div>
-    <div class="c-actions">
-      <div class="code-box"><span class="code" aria-label="الكود ${esc(c.code)}">${esc(c.code)}</span><button class="btn-copy" type="button">نسخ</button></div>
-      ${storeButtons(c)}
-    </div>`;
+    <td data-label="المتجر"><span class="store-cell">${logoImg(c.store)}<span><b>${esc(s?.name || c.store)}</b>${c.verified ? `<small>${verLabel(c)}</small>` : ""}</span></span></td>
+    <td class="mono" data-label="الكود">${esc(c.code)}</td>
+    <td data-label="الخصم"><span class="chip">${esc(c.discount || "—")}</span></td>
+    <td data-label="نسخ"><button class="btn-copy" type="button" data-code="${esc(c.code)}">نسخ</button></td>
+    <td data-label="الشروط"><details class="terms"><summary>الشروط</summary><p>${esc(c.description)}${c.terms ? ` <span class="muted">(${esc(c.terms)})</span>` : ""}</p>${storeButtons(c)}</details></td>`;
 }
 function wireCard(el, c) {
   const cp = el.querySelector(".btn-copy");
@@ -120,7 +114,7 @@ function renderHeroTicket() {
   const c = allCodes.find(x => x.store === "noon-egypt") || allCodes[0], box = $("heroTicket");
   if (!c) { box.hidden = true; return; }
   const s = STORES[c.store];
-  box.style.setProperty("--store", s?.color || "#a16207");
+  box.style.setProperty("--accent", s?.accent || "#feee00"); box.style.setProperty("--accent-ink", s?.ink || "#1c1c1c"); box.style.setProperty("--mark", s?.mark || "#1c1c1c");
   box.innerHTML = `<p class="t-top">${logoImg(c.store)}<span>أحدث كود ${esc(s?.name || "")}</span></p><div class="code-box"><span class="code">${esc(c.code)}</span><button class="btn-copy" type="button">نسخ</button></div>${c.verified ? `<p class="ver"><svg class="ic" width="20" height="20"><use href="#i-check"/></svg>${verLabel(c)}</p>` : ""}${storeButtons(c)}`;
   wireCard(box, c);
 }
@@ -128,21 +122,20 @@ function render() {
   const list = filtered(), box = $("cards"), frag = document.createDocumentFragment();
   $("resultCount").textContent = `عدد الأكواد المعروضة: ${list.length}`;
   if (!list.length) {
-    const p = document.createElement("p");
-    p.className = "empty"; p.textContent = "لا توجد نتائج. جرّب كلمة أخرى أو اختر «الكل».";
-    frag.appendChild(p);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td colspan="5"><p class="empty">لا توجد نتائج. جرّب كلمة أخرى أو اختر «الكل».</p></td>`;
+    frag.appendChild(tr);
   }
   list.forEach(c => {
-    const s = STORES[c.store], el = document.createElement("article");
-    el.className = "coupon" + (c.featured ? " featured" : "");
-    el.style.setProperty("--store", s?.color || "#1d4ed8");
-    el.innerHTML = cardHTML(c, s);
+    const s = STORES[c.store], el = document.createElement("tr");
+    el.style.setProperty("--accent", s?.accent || "#feee00");
+    el.style.setProperty("--accent-ink", s?.ink || "#1c1c1c");
+    el.style.setProperty("--mark", s?.mark || "#1c1c1c");
+    el.innerHTML = rowHTML(c, s);
     wireCard(el, c);
     frag.appendChild(el);
   });
   box.replaceChildren(frag);
-  $("summaryBox").hidden = !list.length;
-  $("summaryBody").innerHTML = list.map(c => `<tr><td class="mono">${esc(c.code)}</td><td>${esc(STORES[c.store]?.name || c.store)}</td><td>${esc(c.discount || "—")}</td></tr>`).join("");
 }
 
 function copyCode(code, prefix = "تم نسخ الكود: ") {
