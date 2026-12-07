@@ -69,7 +69,7 @@ function setStore(slug, scrollSync = true) {
   });
   const s = STORES[slug];
   $("codesTitle").textContent = s ? `أكواد خصم ${s.name}` : "كل أكواد الخصم";
-  document.title = s ? `أكواد خصم ${s.name} 2026 | توفير هب` : BASE_TITLE;
+  document.title = s ? `أكواد خصم ${s.name} 2026 | كود تشيك` : BASE_TITLE;
   $("pageTitle").textContent = s ? `أكواد خصم ${s.name}` : BASE_H1;
   $("aboutTitle").textContent = s ? `عن ${s.name}` : "عن المتاجر";
   $("aboutText").textContent = s ? s.about : "اختر متجرًا من القائمة لعرض معلومات سريعة عنه.";
