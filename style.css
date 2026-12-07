@@ -254,3 +254,10 @@ nav a{padding:6px 8px;font-size:14px}
   .table-wrap table{min-width:0}
   .table-wrap td::before{content:attr(data-label);display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:2px}
 }
+
+.country-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.country-strip div{background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:10px 12px;font-size:15px}
+.country-strip strong{display:block;color:#111;margin-bottom:2px}
+@media(max-width:560px){.country-strip{grid-template-columns:1fr}}
+
+.note-box{background:#fffbe6;border:1px solid #f0d94d;border-radius:10px;padding:12px 14px;margin:14px 0}
