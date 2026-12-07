@@ -1,4 +1,4 @@
-# auth.md — Tawfeer Hub agent access
+# auth.md — CodeCheck agent access
 
 Audience: shopping-assistant agents looking up discount codes on noon-codes.com.
 
