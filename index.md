@@ -48,7 +48,7 @@
 
 الصفحة: [كود خصم نمشي](https://noon-codes.com/namshi
 - كود خصم ممزورلد: https://noon-codes.com/mumzworld
-- كود خصم سيفي: https://noon-codes.com/sivvi)
+- كود خصم سيفي (يحوّل حاليًا إلى نمشي؛ الكود العامل ACC20): https://noon-codes.com/sivvi
 
 | الكود | الخصم | الشروط |
 | --- | --- | --- |
