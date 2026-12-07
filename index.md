@@ -46,7 +46,9 @@
 
 ## نمشي
 
-الصفحة: [كود خصم نمشي](https://noon-codes.com/namshi)
+الصفحة: [كود خصم نمشي](https://noon-codes.com/namshi
+- كود خصم ممزورلد: https://noon-codes.com/mumzworld
+- كود خصم سيفي: https://noon-codes.com/sivvi)
 
 | الكود | الخصم | الشروط |
 | --- | --- | --- |
