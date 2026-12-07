@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0",
   "host": {
-    "displayName": "Tawfeer Hub - توفير هب",
+    "displayName": "CodeCheck - كود تشيك",
     "identifier": "did:web:noon-codes.com"
   },
   "entries": [
