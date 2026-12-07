@@ -1,8 +1,8 @@
 /* ====== المتاجر ======
    links: روابط المتاجر المعتمدة في هذا الموقع. about: نبذة قصيرة. */
-const LOGOS = {"noon-egypt": "logos/noon.png", "noon-ksa-uae": "logos/noon.png", "noon-gcc": "logos/noon.png", "defacto": "logos/defacto.svg", "namshi": "logos/namshi.svg", "mumzworld": "logos/mumzworld.svg"};
 const MARKS = {"noon-egypt": "نو", "noon-ksa-uae": "نو", "noon-gcc": "نو", "defacto": "دي", "namshi": "نم", "mumzworld": "مم"};
-const logoImg = slug => `<span class="logo-tile" style="--mark:${STORES[slug]?.mark || "#1c1c1c"}"><span class="ava-mark" aria-hidden="true">${MARKS[slug] || "؟"}</span><img src="${LOGOS[slug] || "logo.svg"}" alt="شعار ${STORES[slug]?.name || "المتجر"}" width="44" height="44" loading="lazy" decoding="async" onerror="this.remove()"></span>`;
+const LOGOS = {"noon-egypt": "logos/noon.png", "noon-ksa-uae": "logos/noon.png", "noon-gcc": "logos/noon.png", "defacto": "logos/defacto.svg", "namshi": "logos/namshi.svg", "mumzworld": "logos/mumzworld.svg"};
+const logoImg = slug => `<span class="logo-tile" style="--mark:${STORES[slug]?.mark || "#1c1c1c"}"><span class="ava-mark" aria-hidden="true">${MARKS[slug] || "كو"}</span><img src="${LOGOS[slug] || "logo.svg"}" alt="شعار ${STORES[slug]?.name || "المتجر"}" width="44" height="44" loading="lazy" decoding="async" onerror="this.remove()"></span>`;
 const STORES = {
   "noon-egypt":   { accent: "#feee00", ink: "#1c1c1c", mark: "#1c1c1c", name: "نون مصر", color: "#c2410c", about: "منصة تسوق إلكتروني متاحة في مصر، تضم الإلكترونيات والموضة والمنزل والمزيد.",
     links: [{ label: "نون مصر", url: "https://www.noon.com/egypt-ar/" }] },
@@ -70,7 +70,7 @@ function setStore(slug, scrollSync = true) {
   });
   const s = STORES[slug];
   $("codesTitle").textContent = s ? `أكواد خصم ${s.name}` : "كل أكواد الخصم";
-  document.title = s ? `أكواد خصم ${s.name} 2026 | توفير هب` : BASE_TITLE;
+  document.title = s ? `أكواد خصم ${s.name} 2026 | كود تشيك` : BASE_TITLE;
   $("pageTitle").textContent = s ? `أكواد خصم ${s.name}` : BASE_H1;
   $("aboutTitle").textContent = s ? `عن ${s.name}` : "عن المتاجر";
   $("aboutText").textContent = s ? s.about : "اختر متجرًا من القائمة لعرض معلومات سريعة عنه.";
