@@ -192,9 +192,12 @@ function relVerified(iso){
   return "منذ " + Math.floor(days/30) + " أشهر";
 }
 function stampRelative(root){
-  (root || document).querySelectorAll(".vstamp[data-verified]").forEach(el => {
+  (root || document).querySelectorAll("[data-verified]").forEach(el => {
     const rel = relVerified(el.dataset.verified);
-    el.textContent = el.textContent.includes("آخر تحقق") ? "آخر تحقق: " + rel : rel;
+    let tn = null;
+    el.childNodes.forEach(n => { if (n.nodeType === 3 && n.textContent.includes("آخر تحقق")) tn = n; });
+    if (tn) tn.textContent = "آخر تحقق: " + rel;
+    else el.textContent = el.textContent.includes("آخر تحقق") ? "آخر تحقق: " + rel : rel;
   });
 }
 document.addEventListener("DOMContentLoaded", () => stampRelative(document));

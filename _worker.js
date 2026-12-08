@@ -19,7 +19,7 @@ async function handleMcp(request, env, url) {
   let m; try { m = await request.json(); } catch { return rpc(null, null, { code: -32700, message: "Parse error" }); }
   if (m.id === undefined) return new Response(null, { status: 202, headers: CORS }); // notifications
   switch (m.method) {
-    case "initialize": return rpc(m.id, { protocolVersion: "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "tawfeer-hub-coupons", version: "1.0.0" } });
+    case "initialize": return rpc(m.id, { protocolVersion: "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "codecheck-coupons", version: "1.1.0" } });
     case "ping": return rpc(m.id, {});
     case "tools/list": return rpc(m.id, { tools: [TOOL] });
     case "tools/call": {
