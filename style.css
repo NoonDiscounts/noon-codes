@@ -494,3 +494,8 @@ td.mono,td .mono{font-size:var(--fs4)}
 .coupon .c-actions{grid-area:act}
 }
 .coupon .chip{text-wrap:balance}
+.terms summary{min-width:44px}
+@media(max-width:480px){
+.codes-table td:nth-child(3){grid-area:3/1/4/3;justify-self:start}
+.codes-table td:nth-child(5){grid-area:4/1/5/3}
+}
