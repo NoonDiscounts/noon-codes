@@ -111,7 +111,7 @@ function wireCard(el, c) {
   el.querySelectorAll(".btn-store").forEach(a => a.addEventListener("click", () => copyCode(c.code, "تم نسخ الكود وفتح المتجر: ")));
 }
 function renderHeroTicket() {
-  const c = allCodes.find(x => x.store === "noon-egypt") || allCodes[0], box = $("heroTicket");
+  const c = allCodes.find(x => x.featured) || allCodes.find(x => x.store === "noon-egypt") || allCodes[0], box = $("heroTicket");
   if (!c) { box.hidden = true; return; }
   const s = STORES[c.store];
   box.style.setProperty("--accent", s?.accent || "#feee00"); box.style.setProperty("--accent-ink", s?.ink || "#1c1c1c"); box.style.setProperty("--mark", s?.mark || "#1c1c1c");

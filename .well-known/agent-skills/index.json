@@ -2,11 +2,10 @@
   "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
   "skills": [
     {
-      "name": "tawfeer-coupons",
+      "name": "codecheck-coupons",
       "type": "skill-md",
       "description": "Get active discount codes for Noon Egypt, Noon KSA/UAE, DeFacto, Namshi and Mumzworld",
-      "url": "https://noon-codes.com/.well-known/agent-skills/tawfeer-coupons/SKILL.md"
-       
+      "url": "https://noon-codes.com/.well-known/agent-skills/codecheck-coupons/SKILL.md"
     }
   ]
 }
