@@ -71,7 +71,7 @@ function setStore(slug, scrollSync = true) {
   const s = STORES[slug];
   $("codesTitle").textContent = s ? `أكواد خصم ${s.name}` : "كل أكواد الخصم";
   document.title = s ? `أكواد خصم ${s.name} 2026 | كود تشيك` : BASE_TITLE;
-  $("pageTitle").textContent = s ? `أكواد خصم ${s.name}` : BASE_H1;
+  if (s) $("pageTitle").textContent = `أكواد خصم ${s.name}`; else $("pageTitle").innerHTML = BASE_H1.replace("ديسمبر 2026", "<mark>ديسمبر 2026</mark>");
   $("aboutTitle").textContent = s ? `عن ${s.name}` : "عن المتاجر";
   $("aboutText").textContent = s ? s.about : "اختر متجرًا من القائمة لعرض معلومات سريعة عنه.";
   const a = $("aboutLink");
@@ -107,7 +107,7 @@ function rowHTML(c, s) {
 }
 function wireCard(el, c) {
   const cp = el.querySelector(".btn-copy");
-  cp.addEventListener("click", () => { copyCode(c.code); cp.textContent = "تم ✓"; setTimeout(() => cp.textContent = "نسخ", 1800); });
+  cp.addEventListener("click", () => { copyCode(c.code); cp.textContent = "تم ✓"; cp.classList.add("is-copied"); setTimeout(() => { cp.textContent = "نسخ"; cp.classList.remove("is-copied"); }, 1800); });
   el.querySelectorAll(".btn-store").forEach(a => a.addEventListener("click", () => copyCode(c.code, "تم نسخ الكود وفتح المتجر: ")));
 }
 function renderHeroTicket() {

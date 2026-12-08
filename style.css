@@ -1,5 +1,13 @@
 /* كود تشيك — نظام تصميم v5: أصفر وأسود نون مع ألوان كل متجر، IBM Plex Sans Arabic، عربي RTL، موبايل أولًا
    مقياس خطوط واحد من ستة أحجام: 13 / 15 / 17 / 22 / 30 / 46 */
+/* خطوط محلية مقسّمة: عربي + لاتيني فقط */
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/plex-400-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/plex-400-lat.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00D7,U+2013,U+2014,U+2022,U+2026,U+2190,U+2192}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/plex-700-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/plex-700-lat.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00D7,U+2013,U+2014,U+2022,U+2026,U+2190,U+2192}
+@font-face{font-family:"Readex Pro";font-weight:400 700;font-style:normal;font-display:swap;src:url(fonts/readex-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Readex Pro";font-weight:400 700;font-style:normal;font-display:swap;src:url(fonts/readex-lat.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00D7,U+2013,U+2014,U+2022,U+2026,U+2190,U+2192}
+@font-face{font-family:"DM Mono";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/dmmono-500.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00D7,U+2013,U+2014,U+2022,U+2026,U+2190,U+2192}
 :root{
 --bg:#f7f7f5;--card:#ffffff;--ink:#1c1c1c;--muted:#5f6368;--line:#e6e6e0;
 --yellow:#feee00;--yellow-d:#e8d800;--black:#1c1c1c;--dark:#2b2b2b;
@@ -94,7 +102,7 @@ nav a[aria-current="page"]{background:var(--black);color:var(--yellow)}
 .filter.is-active{background:var(--black);color:var(--yellow);border-color:var(--black)}
 .cards{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 /* ===== بطاقات الأكواد ===== */
-.coupon{display:grid;grid-template-columns:auto minmax(0,1fr) 300px;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--accent,var(--yellow));border-radius:var(--r);padding:16px 18px}
+.coupon{display:grid;grid-template-columns:auto minmax(0,32rem) 300px minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--accent,var(--yellow));border-radius:var(--r);padding:16px 18px}
 .coupon:hover{box-shadow:0 14px 28px -20px rgba(0,0,0,.45)}
 .c-body{min-width:0}
 .c-meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:var(--fs1);margin-bottom:2px}
@@ -103,12 +111,13 @@ nav a[aria-current="page"]{background:var(--black);color:var(--yellow)}
 .c-body p{margin:2px 0 0;color:#3c4043;font-size:var(--fs2);overflow-wrap:anywhere}
 .c-actions{display:flex;flex-direction:column;gap:8px}
 .code-box{display:flex;min-width:0;border:2px dashed var(--black);border-radius:12px;overflow:hidden;background:#fffdf0;direction:ltr}
-.code-box .code{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:2px;font-size:var(--fs4);padding:8px 10px;overflow-wrap:anywhere;color:var(--black)}
+.code-box .code{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:2px;font-size:var(--fs4);padding:8px 10px;white-space:nowrap;color:var(--black)}
 .code-box .btn-copy{border:0;background:var(--yellow);color:var(--black);padding:0 22px;min-height:46px;font:inherit;font-weight:700;cursor:pointer;font-size:var(--fs2)}
 .code-box .btn-copy:hover{background:var(--yellow-d)}
 .chip{display:inline-block;margin:4px 0 2px;padding:2px 12px;border-radius:999px;background:var(--accent,var(--yellow));color:var(--accent-ink,#1c1c1c);font-weight:700;font-size:var(--fs2)}
 .terms{border:0;margin:6px 0 0;background:transparent;max-width:none;overflow:visible}
 .terms summary{cursor:pointer;font-weight:700;padding:4px 0;min-height:0;font-size:var(--fs1);color:var(--muted)}
+.coupon .terms summary{min-height:44px;display:flex;align-items:center}
 .terms summary:hover{color:var(--black)}
 .terms[open] summary{background:transparent}
 .terms p{margin:0;padding:4px 0 6px;color:#3c4043;font-size:var(--fs2)}
@@ -235,15 +244,15 @@ details p{margin:0;padding:12px 18px 16px;color:#3c4043}
 h2{font-size:var(--fs4)}
 .hero h1{font-size:var(--fs5)}
 .page-main h1{font-size:var(--fs4)}
-.header-inner{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-block:8px}
+.header-inner{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 10px;padding-block:4px}
 .header-inner .brand{order:1}.header-inner .head-cta{order:2;margin-inline-start:auto}
-nav{order:3;flex:1 1 100%;margin-inline:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:6px;padding-bottom:2px}
+nav{order:3;flex:1 1 100%;margin-inline:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:6px;padding-bottom:0}
 nav::-webkit-scrollbar{display:none}
 nav a{flex:0 0 auto;padding:5px 12px;font-size:var(--fs1);border:1px solid rgba(0,0,0,.3);border-radius:999px;background:rgba(255,255,255,.35)}
 .filters{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:6px;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
 .trust-strip ul,.steps,.side-col{grid-template-columns:minmax(0,1fr)}
-.coupon{grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"logo head head" "chip code code" "meta meta meta" "terms terms terms";gap:6px 10px;padding:12px 14px;align-items:center}
+.coupon{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"logo head" "chip chip" "code code" "meta meta" "terms terms";gap:6px 10px;padding:12px 14px;align-items:center}
 .coupon .c-body,.coupon .c-actions{display:contents}
 .coupon .logo-tile{grid-area:logo}
 .coupon .code-box{grid-area:code}
@@ -288,7 +297,7 @@ nav a{flex:0 0 auto;padding:5px 12px;font-size:var(--fs1);border:1px solid rgba(
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 @media (min-width:1024px){.store-grid{grid-template-columns:repeat(3,1fr);align-items:stretch}.store-card{height:100%}}
-@media (max-width:700px){.dup-table{display:none}}
+.dup-table{display:none}
 @media (max-width:560px){nav{flex-wrap:wrap;overflow:visible}nav a{min-height:44px;display:inline-flex;align-items:center}}
 
 .btn-copy{min-height:44px}
@@ -299,10 +308,194 @@ nav a{flex:0 0 auto;padding:5px 12px;font-size:var(--fs1);border:1px solid rgba(
 .store-card>span:last-of-type{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .codes-table .btn-copy{min-height:44px;padding:10px 14px}
 .toc a{min-height:44px;display:inline-flex;align-items:center}
-@media (min-width:768px){.related-grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:768px){.related-grid{grid-template-columns:repeat(3,1fr)}.related-grid:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){
-  nav{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to left,transparent,#000 28px);mask-image:linear-gradient(to left,transparent,#000 28px)}
+  nav{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to right,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(to right,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
   nav a{scroll-snap-align:start}
   .brand-logo{height:40px}
-  .head-in{padding-block:6px}
+  .header-inner{padding-block:4px}
+}
+
+/* ==========================================================================
+   كود تشيك v6 — «تذكرة»: ورق دافئ + حبر + أصفر بوظيفة واحدة
+   الأصفر = (1) تظليل العنوان (2) زر الذهاب إلى المتجر في تذكرة الهيرو (3) لون خلفية الكود الباهت.
+   ========================================================================== */
+:root{
+--bg:#faf8f1;--paper:#faf8f1;--card:#fff;--ink:#17160f;--black:#17160f;--muted:#5c5b4e;--line:#e6e2d0;--tear:#cfc9b0;
+--yellow:#ffe600;--yellow-d:#f2d800;--tint:#fff6a8;--tint-2:#fffbd0;
+--ok:#0f6b37;--ok-bg:#e5f4ea;--r:18px;
+--font-d:"Readex Pro","IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;
+--font-m:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+--lift:0 1px 0 #fff inset,0 8px 20px -14px rgba(23,22,15,.5)
+}
+body{background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:var(--font-d)}
+h2{font-size:var(--fs5);line-height:1.45;letter-spacing:-.2px}
+h3{font-weight:600}
+mark{background:linear-gradient(transparent 58%,var(--yellow) 58% 92%,transparent 92%);color:inherit;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.site-footer :focus-visible,.site-footer a:focus-visible{outline-color:#fff}
+/* ---- الترويسة ---- */
+.site-header{background:rgba(250,248,241,.94);-webkit-backdrop-filter:saturate(1.4) blur(8px);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+nav a{color:var(--ink)}
+nav a:hover{background:#efeadb}
+nav a[aria-current="page"]{background:var(--ink);color:#fff}
+.btn-wa,.head-cta{background:var(--ink);color:#fff;border:1.5px solid var(--ink);border-radius:999px}
+.btn-wa:hover{background:#000}
+/* ---- الهيرو ---- */
+.hero{background:radial-gradient(900px 420px at 88% -12%,#fff3a0 0,transparent 62%),var(--paper);color:var(--ink);border-bottom:1px solid var(--line);padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,76px)}
+.crumbs,.page-main .crumbs{color:var(--muted)}
+.crumbs a,.page-main .crumbs a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--tear);text-underline-offset:3px}
+.hero h1{color:var(--ink);font-size:clamp(32px,5.4vw,54px);line-height:1.35;letter-spacing:-.5px}
+.hero .lead{color:#3d3c33}
+.search-row{background:#fff;border:1.5px solid var(--ink);padding:5px}
+.search-row:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.search-row button{background:var(--ink);color:#fff;font-family:var(--font-d);font-weight:600}
+.hero-stats{color:var(--muted)}
+.hero-stats b{color:var(--ink);font-family:var(--font-d);font-size:1.25em}
+.hero :focus-visible{outline-color:var(--ink)}
+/* ---- تذكرة الهيرو ---- */
+.ticket{--tp:24px;--rot:0deg;transform:rotate(var(--rot));background:#fff;border:1.5px solid var(--ink);border-radius:24px;padding:26px var(--tp) 22px;gap:14px;box-shadow:0 26px 40px -28px rgba(23,22,15,.6);animation:settle .7s cubic-bezier(.2,.8,.2,1) both}
+@media(min-width:901px){.ticket{--rot:-1.4deg}}
+.t-top{position:relative;font-family:var(--font-d);font-weight:600;border-bottom:2px dashed var(--tear);padding-bottom:16px;margin-bottom:12px}
+.t-top::before,.t-top::after{content:"";position:absolute;bottom:-15px;width:28px;height:28px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink)}
+.t-top::before{right:calc(-1 * (var(--tp) + 14.75px));clip-path:inset(0 50% 0 0)}
+.t-top::after{left:calc(-1 * (var(--tp) + 14.75px));clip-path:inset(0 0 0 50%)}
+.ticket .code-box .code{font-size:clamp(30px,9vw,40px);letter-spacing:6px;padding:12px 10px 10px}
+.ticket .btn-store{justify-content:center;background:var(--yellow);color:var(--ink);border:1.5px solid var(--ink);border-radius:14px;min-height:52px;font-size:var(--fs3);box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.ticket .btn-store:hover{background:var(--yellow);color:var(--ink);transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.ticket .btn-store:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+@keyframes settle{from{opacity:0;transform:translateY(14px) rotate(calc(var(--rot) - 2.5deg))}to{opacity:1;transform:rotate(var(--rot))}}
+/* ---- الكود: العنصر الأعلى صوتًا ---- */
+.code-box{border:1.5px solid var(--ink);border-radius:14px;overflow:visible;background:repeating-linear-gradient(135deg,var(--tint-2) 0 10px,var(--tint) 10px 20px)}
+.code-box .code{font-family:var(--font-m);font-weight:500;font-size:28px;letter-spacing:4px;padding:10px 12px 8px;border-radius:12px 0 0 12px;color:var(--ink)}
+.code-box .btn-copy,.btn-copy{position:relative;background:var(--ink);color:var(--yellow);font-family:var(--font-d);font-weight:600;min-width:92px;border-radius:0 12px 12px 0;transition:background .15s,color .15s}
+.code-box .btn-copy:hover,.btn-copy:hover{background:#000}
+.btn-copy.is-copied,.btn-copy.is-copied:hover{background:var(--ok);color:#fff}
+.btn-copy.is-copied::after{content:"";position:absolute;top:50%;left:50%;width:7px;height:7px;margin:-3px;border-radius:50%;pointer-events:none;box-shadow:-30px -20px 0 #ffe600,28px -22px 0 #ff7aa8,-34px 14px 0 #3ddc97,32px 18px 0 #7cc4ff,0 -32px 0 #ffe600,3px 30px 0 #ff7aa8;animation:burst .65s ease-out forwards}
+@keyframes burst{from{opacity:1;transform:scale(.2)}to{opacity:0;transform:scale(1.35)}}
+.ver{background:var(--ok-bg);color:var(--ok)}
+/* ---- شريط الثقة ---- */
+.trust-strip{background:#fff;border-bottom:1px solid var(--line)}
+.trust-strip .ic{background:#fff;border:1.5px solid var(--ink);color:var(--ink);border-radius:12px;padding:5px;width:28px;height:28px}
+.trust-strip b{font-family:var(--font-d);font-weight:600}
+.section-alt{background:#fff}
+/* ---- المتاجر ---- */
+.logo-tile{width:52px;height:52px;border-radius:14px}
+.ava-mark{width:52px;height:52px;border-radius:14px}
+.store-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--lift);transition:transform .15s,box-shadow .15s,border-color .15s}
+.store-card strong{font-family:var(--font-d);font-weight:600}
+.store-card small{background:var(--tint-2);border:1px solid #efe58a;color:var(--ink);border-radius:999px;padding:0 11px;font-family:var(--font-d);font-weight:600;white-space:nowrap}
+@media(hover:hover){.store-card:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:0 16px 26px -18px rgba(23,22,15,.55)}}
+/* ---- بطاقات الأكواد (تذكرة) ---- */
+.coupon{background:#fff;border:1px solid var(--line);border-inline-start:1px solid var(--line);border-radius:20px;box-shadow:var(--lift);padding:18px 22px;position:relative;transition:box-shadow .15s,transform .15s}
+@media(hover:hover){.coupon:hover{transform:translateY(-2px);box-shadow:0 18px 30px -20px rgba(23,22,15,.5)}}
+.badge{background:color-mix(in srgb,var(--accent,#ffe600) 30%,#fff);color:var(--ink);border:1px solid color-mix(in srgb,var(--accent,#ffe600) 60%,#fff);border-radius:999px;padding:0 10px;font-family:var(--font-d);font-weight:600}
+.chip{background:color-mix(in srgb,var(--accent,#ffe600) 26%,#fff);color:var(--ink);border:1px solid color-mix(in srgb,var(--accent,#ffe600) 55%,#fff);font-family:var(--font-d);font-weight:700;border-radius:10px;padding:1px 12px}
+.c-body h3{font-size:var(--fs3);font-weight:600}
+@media(min-width:1025px){
+.coupon{grid-template-columns:auto minmax(0,1fr) minmax(300px,360px);gap:24px}
+.coupon .c-actions{align-self:stretch;justify-content:center;position:relative;margin-block:-18px;padding-block:18px;padding-inline-start:24px;border-inline-start:2px dashed var(--tear)}
+.coupon .c-actions::before,.coupon .c-actions::after{content:"";position:absolute;inset-inline-start:-12px;width:22px;height:22px;border-radius:50%;background:var(--paper);border:1px solid var(--line)}
+.coupon .c-actions::before{top:-1px;clip-path:inset(50% 0 0 0)}
+.coupon .c-actions::after{bottom:-1px;clip-path:inset(0 0 50% 0)}
+}
+.coupon .code-box .code{font-size:clamp(24px,2.4vw,30px)}
+/* ---- الأزرار الثانوية ---- */
+.btn-store{background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:12px;font-family:var(--font-d);font-weight:600}
+.btn-store:hover{background:var(--ink);color:#fff}
+/* ---- الجداول ---- */
+th{background:var(--ink);color:#fff;font-family:var(--font-d);font-weight:600}
+td.mono,td .mono{font-family:var(--font-m);font-weight:500;letter-spacing:2px}
+tbody tr:nth-child(even){background:#fcfbf6}
+td .btn-copy,.codes-table .btn-copy{background:var(--ink);color:var(--yellow);border:0;border-radius:10px;min-height:44px;font-family:var(--font-d);font-weight:600}
+td .btn-copy:hover{background:#000}
+td .btn-copy.is-copied{background:var(--ok);color:#fff}
+.table-wrap{border-radius:var(--r);box-shadow:var(--lift)}
+/* ---- خطوات وصناديق ---- */
+.steps li::before{background:var(--ink);color:#fff;border:0;font-family:var(--font-d)}
+.steps b{font-family:var(--font-d);font-weight:600}
+.note{border-inline-start:5px solid var(--ink)}
+.trust-list li,.page-main .code-list li{border-inline-start-color:var(--ink)}
+.toc a:hover,.related-card:hover{border-color:var(--ink);background:var(--tint-2)}
+.related-card{border-radius:var(--r);box-shadow:var(--lift)}
+.related-card b{font-family:var(--font-d);font-weight:600}
+.seo-body strong,.page-main strong{font-family:var(--font-m);font-weight:500;background:var(--tint-2);border:1px dashed var(--ink)}
+details{border-radius:16px}
+details[open] summary{background:var(--paper)}
+.filter.is-active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.help{background:var(--tint-2)}
+/* ---- التذييل والتنبيه ---- */
+.site-footer{background:var(--ink)}
+.site-footer h3{color:#fff;font-family:var(--font-d)}
+.foot-brand{font-family:var(--font-d)}
+#toast{background:var(--ink);color:#fff;font-family:var(--font-d)}
+.social a:hover{background:#fff;color:var(--ink)}
+/* ---- تجاوب ---- */
+@media(max-width:640px){
+h2{font-size:var(--fs4)}
+.nav a,nav a{background:#fff;border:1px solid var(--line)}
+.coupon{padding:14px 16px}
+.coupon .code-box .code{font-size:24px;letter-spacing:3px;padding:8px 8px 6px}
+.ticket .code-box .code{font-size:32px;letter-spacing:4px}
+}
+@media(max-width:480px){
+.ticket{--tp:18px;padding:22px var(--tp) 18px}
+.logo-tile,.ava-mark{width:44px;height:44px}
+.coupon .logo-tile{width:48px;height:48px}
+.code-box .btn-copy,.btn-copy{min-width:84px;padding:0 16px}
+.store-card strong{font-size:15px}
+}
+@media(max-width:360px){.ticket .code-box .code{font-size:28px;letter-spacing:3px}}
+@media (prefers-reduced-motion:reduce){
+.ticket{animation:none}
+.btn-copy.is-copied::after{display:none}
+.coupon,.store-card,.ticket .btn-store{transition:none}
+.coupon:hover,.store-card:hover{transform:none}
+}
+/* أهداف اللمس 44px فأكثر */
+.brand{min-height:44px}
+.head-cta{min-width:44px}
+@media(max-width:1100px){.head-cta{width:44px;height:44px}}
+.social a{width:44px;height:44px}
+.terms summary{min-height:44px;display:flex;align-items:center}
+.store-card{min-width:0}
+.store-card>span:last-of-type{min-width:0}
+@media(max-width:480px){
+.store-card>span:last-of-type{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
+.store-card small{padding:0 9px;font-size:var(--fs1)}
+}
+/* جدول الأكواد على الموبايل: الكود كشريط تذكرة + زر نسخ ملاصق */
+@media(max-width:480px){
+.codes-table tr{grid-template-columns:auto minmax(0,1fr);gap:8px 0;align-items:stretch}
+.codes-table td:nth-child(1){grid-area:1/1/2/3}
+.codes-table td:nth-child(4){grid-area:2/1;padding:0}
+.codes-table td.mono{grid-area:2/2;display:flex;align-items:center;justify-content:center;font-size:26px;letter-spacing:3px;text-align:center;background:repeating-linear-gradient(135deg,var(--tint-2) 0 10px,var(--tint) 10px 20px);border:1.5px solid var(--ink);border-inline-end:0;border-radius:12px 0 0 12px;padding:6px 8px;color:var(--ink)}
+.codes-table td:nth-child(4) .btn-copy{height:100%;min-height:52px;border-radius:0 12px 12px 0;min-width:92px}
+.codes-table td:nth-child(3){grid-area:3/1;align-self:center}
+.codes-table td:nth-child(5){grid-area:3/2}
+.codes-table .chip{white-space:nowrap}
+}
+td.mono,td .mono{font-size:var(--fs4)}
+@media(max-width:480px){
+.table-wrap .codes-table td:nth-child(4){width:auto}
+.table-wrap .codes-table td.mono{width:auto}
+.codes-table td:nth-child(4) .btn-copy{width:100%}
+}
+/* بطاقة سطح المكتب: شعار | عنوان | قيمة الخصم كبيرة | خط تمزيق | الكود */
+@media(min-width:1025px){
+.coupon{grid-template-columns:auto minmax(0,1fr) minmax(0,17rem) minmax(300px,340px);grid-template-areas:"logo meta chip act" "logo title chip act" "logo terms chip act";column-gap:24px;row-gap:2px;align-items:center}
+.coupon .c-body{display:contents}
+.coupon .logo-tile{grid-area:logo;align-self:center}
+.coupon .c-meta{grid-area:meta;margin:0;align-self:end}
+.coupon .c-body h3{grid-area:title;margin:0}
+.coupon .terms{grid-area:terms;margin:0;align-self:start}
+.coupon .chip{grid-area:chip;justify-self:center;align-self:center;margin:0;text-align:center;font-size:21px;line-height:1.45;padding:8px 18px;border-radius:14px}
+.coupon .c-actions{grid-area:act}
+}
+.coupon .chip{text-wrap:balance}
+.terms summary{min-width:44px}
+@media(max-width:480px){
+.codes-table td:nth-child(3){grid-area:3/1/4/3;justify-self:start}
+.codes-table td:nth-child(5){grid-area:4/1/5/3}
 }
