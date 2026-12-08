@@ -94,9 +94,9 @@ nav a[aria-current="page"]{background:var(--black);color:var(--yellow)}
 .filter.is-active{background:var(--black);color:var(--yellow);border-color:var(--black)}
 .cards{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 /* ===== بطاقات الأكواد ===== */
-.coupon{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(250px,300px);gap:14px 18px;align-items:center;background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--accent,var(--yellow));border-radius:var(--r);padding:16px 18px}
+.coupon{display:grid;grid-template-columns:auto minmax(0,1fr) 300px;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--accent,var(--yellow));border-radius:var(--r);padding:16px 18px}
 .coupon:hover{box-shadow:0 14px 28px -20px rgba(0,0,0,.45)}
-.c-body{min-width:0;max-width:520px}
+.c-body{min-width:0}
 .c-meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:var(--fs1);margin-bottom:2px}
 .badge{color:var(--accent-ink,#1c1c1c);background:var(--accent,var(--yellow));border-radius:6px;padding:0 8px;font-weight:700}
 .c-body h3{margin:0;line-height:1.6}
@@ -243,16 +243,16 @@ nav a{flex:0 0 auto;padding:5px 12px;font-size:var(--fs1);border:1px solid rgba(
 .filters{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:6px;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
 .trust-strip ul,.steps,.side-col{grid-template-columns:minmax(0,1fr)}
-.coupon{grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"logo code code" "chip meta meta" "terms terms terms";gap:6px 10px;padding:12px 14px;align-items:center}
+.coupon{grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"logo head head" "chip code code" "meta meta meta" "terms terms terms";gap:6px 10px;padding:12px 14px;align-items:center}
 .coupon .c-body,.coupon .c-actions{display:contents}
 .coupon .logo-tile{grid-area:logo}
 .coupon .code-box{grid-area:code}
-.coupon .c-meta{grid-area:meta;margin-bottom:0;justify-self:end;flex-wrap:nowrap}
+.coupon .c-meta{grid-area:meta;margin-bottom:0;justify-self:start;flex-wrap:nowrap}
 .coupon .c-meta .badge{display:none}
 .coupon .ver{white-space:nowrap}
 .coupon .chip{grid-area:chip;justify-self:start;margin:0;white-space:nowrap}
 .coupon .terms{grid-area:terms;margin:0}
-.coupon .c-body h3{display:none}
+.coupon .c-body h3{display:block;grid-area:head;font-size:var(--fs3);margin:0;line-height:1.5}
 .coupon .btn-store{grid-column:1/-1}
 .code-box .code{font-size:var(--fs3)}
 .search-row button{padding:0 14px}
@@ -295,3 +295,14 @@ nav a{flex:0 0 auto;padding:5px 12px;font-size:var(--fs1);border:1px solid rgba(
 .head-cta{min-height:44px}
 .hero :focus-visible{outline-color:var(--yellow)}
 .related-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+
+.store-card>span:last-of-type{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.codes-table .btn-copy{min-height:44px;padding:10px 14px}
+.toc a{min-height:44px;display:inline-flex;align-items:center}
+@media (min-width:768px){.related-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){
+  nav{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to left,transparent,#000 28px);mask-image:linear-gradient(to left,transparent,#000 28px)}
+  nav a{scroll-snap-align:start}
+  .brand-logo{height:40px}
+  .head-in{padding-block:6px}
+}
