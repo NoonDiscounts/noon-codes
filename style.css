@@ -290,3 +290,8 @@ nav a{flex:0 0 auto;padding:5px 12px;font-size:var(--fs1);border:1px solid rgba(
 @media (min-width:1024px){.store-grid{grid-template-columns:repeat(3,1fr);align-items:stretch}.store-card{height:100%}}
 @media (max-width:700px){.dup-table{display:none}}
 @media (max-width:560px){nav{flex-wrap:wrap;overflow:visible}nav a{min-height:44px;display:inline-flex;align-items:center}}
+
+.btn-copy{min-height:44px}
+.head-cta{min-height:44px}
+.hero :focus-visible{outline-color:var(--yellow)}
+.related-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}

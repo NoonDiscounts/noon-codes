@@ -99,7 +99,7 @@ function storeButtons(c) {
 
 function rowHTML(c, s) {
   return `
-    <td data-label="المتجر"><span class="store-cell">${logoImg(c.store)}<span><b>${esc(s?.name || c.store)}</b>${c.verified ? `<small>${verLabel(c)}</small>` : ""}</span></span></td>
+    <td data-label="المتجر"><span class="store-cell">${logoImg(c.store)}<span><b>${esc(s?.name || c.store)}</b>${c.verified ? `<small class="vstamp" data-verified="${c.verified}">${verLabel(c)}</small>` : ""}</span></span></td>
     <td class="mono" data-label="الكود">${esc(c.code)}</td>
     <td data-label="الخصم"><span class="chip">${esc(c.discount || "—")}</span></td>
     <td data-label="نسخ"><button class="btn-copy" type="button" data-code="${esc(c.code)}">نسخ</button></td>
@@ -115,7 +115,7 @@ function renderHeroTicket() {
   if (!c) { box.hidden = true; return; }
   const s = STORES[c.store];
   box.style.setProperty("--accent", s?.accent || "#feee00"); box.style.setProperty("--accent-ink", s?.ink || "#1c1c1c"); box.style.setProperty("--mark", s?.mark || "#1c1c1c");
-  box.innerHTML = `<p class="t-top">${logoImg(c.store)}<span>أحدث كود ${esc(s?.name || "")}</span></p><div class="code-box"><span class="code">${esc(c.code)}</span><button class="btn-copy" type="button">نسخ</button></div>${c.verified ? `<p class="ver"><svg class="ic" width="20" height="20"><use href="#i-check"/></svg>${verLabel(c)}</p>` : ""}${storeButtons(c)}`;
+  box.innerHTML = `<p class="t-top">${logoImg(c.store)}<span>أحدث كود ${esc(s?.name || "")}</span></p><div class="code-box"><span class="code">${esc(c.code)}</span><button class="btn-copy" type="button">نسخ</button></div>${c.verified ? `<p class="ver vstamp" data-verified="${c.verified}"><svg class="ic" width="20" height="20"><use href="#i-check"/></svg>${verLabel(c)}</p>` : ""}${storeButtons(c)}`;
   wireCard(box, c);
 }
 function render() {
@@ -136,6 +136,7 @@ function render() {
     frag.appendChild(el);
   });
   box.replaceChildren(frag);
+  if (typeof stampRelative === 'function') stampRelative(document);
 }
 
 function copyCode(code, prefix = "تم نسخ الكود: ") {
@@ -176,3 +177,24 @@ $("q").addEventListener("input", e => { query = e.target.value; render(); });
 $("clearSearch").addEventListener("click", () => { $("q").value = ""; query = ""; render(); });
 document.querySelectorAll(".filter").forEach(b => b.addEventListener("click", () => setStore(b.dataset.store)));
 loadCodes();
+
+// Relative "last verified" stamps (item 20)
+function relVerified(iso){
+  const d = new Date(iso + "T00:00:00"), now = new Date();
+  const days = Math.floor((now - d) / 86400000);
+  if (days <= 0) return "اليوم";
+  if (days === 1) return "أمس";
+  if (days === 2) return "منذ يومين";
+  if (days < 7) return "منذ " + days + " أيام";
+  if (days < 14) return "منذ أسبوع";
+  if (days < 30) return "منذ " + Math.floor(days/7) + " أسابيع";
+  if (days < 60) return "منذ شهر";
+  return "منذ " + Math.floor(days/30) + " أشهر";
+}
+function stampRelative(root){
+  (root || document).querySelectorAll(".vstamp[data-verified]").forEach(el => {
+    const rel = relVerified(el.dataset.verified);
+    el.textContent = el.textContent.includes("آخر تحقق") ? "آخر تحقق: " + rel : rel;
+  });
+}
+document.addEventListener("DOMContentLoaded", () => stampRelative(document));
