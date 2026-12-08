@@ -96,7 +96,7 @@ nav a[aria-current="page"]{background:var(--black);color:var(--yellow)}
 /* ===== بطاقات الأكواد ===== */
 .coupon{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(250px,300px);gap:14px 18px;align-items:center;background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--accent,var(--yellow));border-radius:var(--r);padding:16px 18px}
 .coupon:hover{box-shadow:0 14px 28px -20px rgba(0,0,0,.45)}
-.c-body{min-width:0}
+.c-body{min-width:0;max-width:520px}
 .c-meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:var(--fs1);margin-bottom:2px}
 .badge{color:var(--accent-ink,#1c1c1c);background:var(--accent,var(--yellow));border-radius:6px;padding:0 8px;font-weight:700}
 .c-body h3{margin:0;line-height:1.6}
@@ -286,3 +286,7 @@ nav a{flex:0 0 auto;padding:5px 12px;font-size:var(--fs1);border:1px solid rgba(
 @media (max-width:360px){.brand small{display:none}.store-grid{grid-template-columns:minmax(0,1fr)}}
 @media (hover:none){.store-card:hover,.coupon:hover{box-shadow:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+@media (min-width:1024px){.store-grid{grid-template-columns:repeat(3,1fr);align-items:stretch}.store-card{height:100%}}
+@media (max-width:700px){.dup-table{display:none}}
+@media (max-width:560px){nav{flex-wrap:wrap;overflow:visible}nav a{min-height:44px;display:inline-flex;align-items:center}}
