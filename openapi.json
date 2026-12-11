@@ -3,7 +3,7 @@
   "info": {
     "title": "CodeCheck Coupons API",
     "version": "1.0.0",
-    "description": "Active discount codes for Noon Egypt, Noon KSA/UAE, DeFacto, Namshi and Mumzworld. The 15 codes in /codes.json were last verified on 2026-12-08; no expiry date is published for any code.",
+    "description": "Active discount codes for Noon Egypt, Noon KSA/UAE, DeFacto, Namshi and Mumzworld. The 15 codes in /codes.json were last verified on 2026-12-11; no expiry date is published for any code.",
     "contact": {
       "url": "https://noon-codes.com/"
     }
@@ -90,7 +90,7 @@
           "verified": {
             "type": "string",
             "format": "date",
-            "example": "2026-12-08"
+            "example": "2026-12-11"
           }
         }
       }

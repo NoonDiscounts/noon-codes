@@ -25,6 +25,6 @@ No login required. All coupon data in codes.json is public and read-only.
 
 ## Notes on the codes
 
-- The 15 codes in codes.json were last verified on 2026-12-08.
+- The 15 codes in codes.json were last verified on 2026-12-11.
 - No expiry date is published for any code. Do not invent one.
 - Code ZV124 works in Egypt, Saudi Arabia and the UAE; it is one code, counted once in the total of 15.
