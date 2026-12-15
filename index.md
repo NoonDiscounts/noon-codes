@@ -74,8 +74,8 @@
 
 ## تواصل معنا
 
-- انستجرام: https://www.instagram.com/nooncodeegypt
-- فيسبوك: https://www.facebook.com/NoonOffers.Eg
+- انستجرام: https://www.instagram.com/codecheck.eg
+- فيسبوك: https://www.facebook.com/codecheck.eg
 - تيك توك: https://www.tiktok.com/@noon.eg.c
 - تويتر: https://x.com/nooncodegy
 - تيليجرام: https://t.me/+5mHsisvzLKs3OGU0
