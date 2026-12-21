@@ -34,6 +34,8 @@
   Cache-Control: no-cache
 /app.js
   Cache-Control: no-cache
+/tool.js
+  Cache-Control: no-cache
 /logos/*
   Cache-Control: public, max-age=604800
 /og-image.png

@@ -19,6 +19,7 @@
 - [كود خصم نمشي](https://noon-codes.com/namshi): كود ACC20 — خصم 5% على المنتجات المخفّضة و20% على المنتجات غير المخفّضة
 - [كود خصم ممزورلد](https://noon-codes.com/mumzworld): كود PSE298 — خصم 10% حتى 50 درهم
 - [كود خصم سيفي](https://noon-codes.com/sivvi): يحوّل حاليًا إلى نمشي؛ الكود العامل ACC20
+- [الكود مش راضي يتطبق؟](https://noon-codes.com/code-not-working): 7 أسباب شائعة وحلولها
 - [الأكواد بصيغة Markdown](https://noon-codes.com/index.md): نسخة نصية من الصفحة الرئيسية مناسبة للقراءة الآلية
 - [الأكواد بصيغة JSON](https://noon-codes.com/codes.json): البيانات الكاملة (الكود، المتجر، الوصف، الخصم، الرابط، تاريخ آخر تحقق)
 
