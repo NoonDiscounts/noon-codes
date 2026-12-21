@@ -7,7 +7,8 @@ from pathlib import Path
 PAGES = [("index.html", "/", "1.0"), ("noon-egypt.html", "/noon-egypt", "0.9"),
          ("noon-saudi.html", "/noon-saudi", "0.8"), ("noon-uae.html", "/noon-uae", "0.8"),
          ("noon-offers.html", "/noon-offers", "0.8"), ("defacto.html", "/defacto", "0.8"),
-         ("namshi.html", "/namshi", "0.8"), ("sivvi.html", "/sivvi", "0.8"), ("mumzworld.html", "/mumzworld", "0.8")]
+         ("namshi.html", "/namshi", "0.8"), ("sivvi.html", "/sivvi", "0.8"), ("mumzworld.html", "/mumzworld", "0.8"),
+         ("code-not-working.html", "/code-not-working", "0.6")]
 
 def lastmod(path):
     out = subprocess.run(["git", "log", "-1", "--format=%cI", "--", path], capture_output=True, text=True)
