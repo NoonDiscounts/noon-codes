@@ -10,12 +10,17 @@
     "terms": "خصم 10% حتى 50 جنيه للطلبات الجديدة، و5% حتى 25 جنيه للطلبات المتكررة (خصم فوري)",
     "featured": true,
     "verified": "2026-12-20",
-    "currency": "EGP",
-    "new_pct": 10,
-    "new_cap": 50,
-    "repeat_pct": 5,
-    "repeat_cap": 25,
-    "repeat_is_cashback": false
+    "markets": {
+      "EG": {
+        "currency": "EGP",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 25,
+        "repeat_is_cashback": false,
+        "min_order": null
+      }
+    }
   },
   {
     "id": "noon-egy-zwr",
@@ -28,12 +33,17 @@
     "terms": "خصم 10% حتى 50 جنيه للطلبات الجديدة، و5% حتى 25 جنيه للطلبات المتكررة (خصم فوري)",
     "featured": false,
     "verified": "2026-12-20",
-    "currency": "EGP",
-    "new_pct": 10,
-    "new_cap": 50,
-    "repeat_pct": 5,
-    "repeat_cap": 25,
-    "repeat_is_cashback": false
+    "markets": {
+      "EG": {
+        "currency": "EGP",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 25,
+        "repeat_is_cashback": false,
+        "min_order": null
+      }
+    }
   },
   {
     "id": "noon-egy-hz8",
@@ -46,12 +56,17 @@
     "terms": "خصم 10% حتى 50 جنيه للطلبات الجديدة، و5% حتى 25 جنيه للطلبات المتكررة (خصم فوري)",
     "featured": false,
     "verified": "2026-12-20",
-    "currency": "EGP",
-    "new_pct": 10,
-    "new_cap": 50,
-    "repeat_pct": 5,
-    "repeat_cap": 25,
-    "repeat_is_cashback": false
+    "markets": {
+      "EG": {
+        "currency": "EGP",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 25,
+        "repeat_is_cashback": false,
+        "min_order": null
+      }
+    }
   },
   {
     "id": "noon-egy-jdf",
@@ -64,12 +79,17 @@
     "terms": "خصم 10% حتى 50 جنيه للطلبات الجديدة، و5% حتى 25 جنيه للطلبات المتكررة (خصم فوري)",
     "featured": false,
     "verified": "2026-12-20",
-    "currency": "EGP",
-    "new_pct": 10,
-    "new_cap": 50,
-    "repeat_pct": 5,
-    "repeat_cap": 25,
-    "repeat_is_cashback": false
+    "markets": {
+      "EG": {
+        "currency": "EGP",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 25,
+        "repeat_is_cashback": false,
+        "min_order": null
+      }
+    }
   },
   {
     "id": "noon-egy-klp",
@@ -82,12 +102,17 @@
     "terms": "خصم 10% حتى 50 جنيه للطلبات الجديدة، و5% حتى 25 جنيه للطلبات المتكررة (خصم فوري)",
     "featured": false,
     "verified": "2026-12-20",
-    "currency": "EGP",
-    "new_pct": 10,
-    "new_cap": 50,
-    "repeat_pct": 5,
-    "repeat_cap": 25,
-    "repeat_is_cashback": false
+    "markets": {
+      "EG": {
+        "currency": "EGP",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 25,
+        "repeat_is_cashback": false,
+        "min_order": null
+      }
+    }
   },
   {
     "id": "noon-egy-rz700",
@@ -100,12 +125,86 @@
     "terms": "خصم 10% حتى 50 جنيه للطلبات الجديدة، و5% حتى 25 جنيه للطلبات المتكررة (خصم فوري)",
     "featured": false,
     "verified": "2026-12-20",
-    "currency": "EGP",
-    "new_pct": 10,
-    "new_cap": 50,
-    "repeat_pct": 5,
-    "repeat_cap": 25,
-    "repeat_is_cashback": false
+    "markets": {
+      "EG": {
+        "currency": "EGP",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 25,
+        "repeat_is_cashback": false,
+        "min_order": null
+      }
+    }
+  },
+  {
+    "id": "noon-egy-pz228",
+    "store": "noon-egypt",
+    "code": "PZ228",
+    "title": "كود خصم نون مصر PZ228",
+    "description": "خصم 10% حتى 50 جنيه للطلبات الجديدة، و5% حتى 25 جنيه للطلبات المتكررة (خصم فوري)",
+    "discount": "10% حتى 50 ج.م",
+    "url": "https://www.noon.com/egypt-ar/",
+    "terms": "خصم 10% حتى 50 جنيه للطلبات الجديدة، و5% حتى 25 جنيه للطلبات المتكررة (خصم فوري)",
+    "featured": false,
+    "verified": "2026-12-21",
+    "markets": {
+      "EG": {
+        "currency": "EGP",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 25,
+        "repeat_is_cashback": false,
+        "min_order": null
+      }
+    }
+  },
+  {
+    "id": "noon-egy-pz240",
+    "store": "noon-egypt",
+    "code": "PZ240",
+    "title": "كود خصم نون مصر PZ240",
+    "description": "خصم 10% حتى 50 جنيه للطلبات الجديدة، و5% حتى 25 جنيه للطلبات المتكررة (خصم فوري)",
+    "discount": "10% حتى 50 ج.م",
+    "url": "https://www.noon.com/egypt-ar/",
+    "terms": "خصم 10% حتى 50 جنيه للطلبات الجديدة، و5% حتى 25 جنيه للطلبات المتكررة (خصم فوري)",
+    "featured": false,
+    "verified": "2026-12-21",
+    "markets": {
+      "EG": {
+        "currency": "EGP",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 25,
+        "repeat_is_cashback": false,
+        "min_order": null
+      }
+    }
+  },
+  {
+    "id": "noon-egy-pz227",
+    "store": "noon-egypt",
+    "code": "PZ227",
+    "title": "كود خصم نون مصر PZ227",
+    "description": "خصم 10% حتى 50 جنيه للطلبات الجديدة، و5% حتى 25 جنيه للطلبات المتكررة (خصم فوري)",
+    "discount": "10% حتى 50 ج.م",
+    "url": "https://www.noon.com/egypt-ar/",
+    "terms": "خصم 10% حتى 50 جنيه للطلبات الجديدة، و5% حتى 25 جنيه للطلبات المتكررة (خصم فوري)",
+    "featured": false,
+    "verified": "2026-12-21",
+    "markets": {
+      "EG": {
+        "currency": "EGP",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 25,
+        "repeat_is_cashback": false,
+        "min_order": null
+      }
+    }
   },
   {
     "id": "noon-ksa-uae-zv148",
@@ -118,12 +217,26 @@
     "terms": "خصم 10% حتى 50 درهم / ريال للعميل الجديد، و5% حتى 10 دراهم / ريالات للعميل المتكرر (كاش باك)",
     "featured": false,
     "verified": "2026-12-20",
-    "currency": "AED",
-    "new_pct": 10,
-    "new_cap": 50,
-    "repeat_pct": 5,
-    "repeat_cap": 10,
-    "repeat_is_cashback": true
+    "markets": {
+      "SA": {
+        "currency": "SAR",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 10,
+        "repeat_is_cashback": true,
+        "min_order": null
+      },
+      "AE": {
+        "currency": "AED",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 10,
+        "repeat_is_cashback": true,
+        "min_order": null
+      }
+    }
   },
   {
     "id": "noon-ksa-uae-krr143",
@@ -136,12 +249,26 @@
     "terms": "خصم 10% حتى 50 درهم / ريال للعميل الجديد، و5% حتى 10 دراهم / ريالات للعميل المتكرر (كاش باك)",
     "featured": false,
     "verified": "2026-12-20",
-    "currency": "AED",
-    "new_pct": 10,
-    "new_cap": 50,
-    "repeat_pct": 5,
-    "repeat_cap": 10,
-    "repeat_is_cashback": true
+    "markets": {
+      "SA": {
+        "currency": "SAR",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 10,
+        "repeat_is_cashback": true,
+        "min_order": null
+      },
+      "AE": {
+        "currency": "AED",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 10,
+        "repeat_is_cashback": true,
+        "min_order": null
+      }
+    }
   },
   {
     "id": "noon-all-zv124",
@@ -154,12 +281,35 @@
     "terms": "في مصر: خصم 10% حتى 50 جنيه للطلبات الجديدة، و5% حتى 25 جنيه للطلبات المتكررة (خصم فوري). في السعودية والإمارات: خصم 10% حتى 50 درهم / ريال للعميل الجديد، و5% حتى 10 دراهم / ريالات للعميل المتكرر (كاش باك)",
     "featured": false,
     "verified": "2026-12-20",
-    "currency": "AED",
-    "new_pct": 10,
-    "new_cap": 50,
-    "repeat_pct": 5,
-    "repeat_cap": 10,
-    "repeat_is_cashback": true
+    "markets": {
+      "EG": {
+        "currency": "EGP",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 25,
+        "repeat_is_cashback": false,
+        "min_order": null
+      },
+      "SA": {
+        "currency": "SAR",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 10,
+        "repeat_is_cashback": true,
+        "min_order": null
+      },
+      "AE": {
+        "currency": "AED",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 10,
+        "repeat_is_cashback": true,
+        "min_order": null
+      }
+    }
   },
   {
     "id": "noon-gcc-xff10",
@@ -172,12 +322,26 @@
     "terms": "خصم 10% حتى 50 درهم للعميل الجديد، و5% حتى 10 دراهم للعميل المتكرر (كاش باك)",
     "featured": false,
     "verified": "2026-12-20",
-    "currency": "AED",
-    "new_pct": 10,
-    "new_cap": 50,
-    "repeat_pct": 5,
-    "repeat_cap": 10,
-    "repeat_is_cashback": true
+    "markets": {
+      "SA": {
+        "currency": "SAR",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 10,
+        "repeat_is_cashback": true,
+        "min_order": null
+      },
+      "AE": {
+        "currency": "AED",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 10,
+        "repeat_is_cashback": true,
+        "min_order": null
+      }
+    }
   },
   {
     "id": "noon-gcc-xff11",
@@ -190,12 +354,26 @@
     "terms": "خصم 10% حتى 50 درهم للعميل الجديد، و5% حتى 10 دراهم للعميل المتكرر (كاش باك)",
     "featured": false,
     "verified": "2026-12-20",
-    "currency": "AED",
-    "new_pct": 10,
-    "new_cap": 50,
-    "repeat_pct": 5,
-    "repeat_cap": 10,
-    "repeat_is_cashback": true
+    "markets": {
+      "SA": {
+        "currency": "SAR",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 10,
+        "repeat_is_cashback": true,
+        "min_order": null
+      },
+      "AE": {
+        "currency": "AED",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 10,
+        "repeat_is_cashback": true,
+        "min_order": null
+      }
+    }
   },
   {
     "id": "noon-gcc-mp88",
@@ -208,12 +386,90 @@
     "terms": "خصم 10% حتى 50 درهم للعميل الجديد، و5% حتى 10 دراهم للعميل المتكرر (كاش باك)",
     "featured": false,
     "verified": "2026-12-20",
-    "currency": "AED",
-    "new_pct": 10,
-    "new_cap": 50,
-    "repeat_pct": 5,
-    "repeat_cap": 10,
-    "repeat_is_cashback": true
+    "markets": {
+      "SA": {
+        "currency": "SAR",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 10,
+        "repeat_is_cashback": true,
+        "min_order": null
+      },
+      "AE": {
+        "currency": "AED",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 10,
+        "repeat_is_cashback": true,
+        "min_order": null
+      }
+    }
+  },
+  {
+    "id": "noon-gcc-khh15",
+    "store": "noon-gcc",
+    "code": "KHH15",
+    "title": "كود خصم نون الخليج KHH15",
+    "description": "خصم 10% حتى 50 درهم / ريال للعميل الجديد، و5% حتى 10 دراهم / ريالات للعميل المتكرر (كاش باك)",
+    "discount": "10% حتى 50 درهم / ريال",
+    "url": "https://www.noon.com/saudi-ar/",
+    "terms": "خصم 10% حتى 50 درهم / ريال للعميل الجديد، و5% حتى 10 دراهم / ريالات للعميل المتكرر (كاش باك)",
+    "featured": false,
+    "verified": "2026-12-21",
+    "markets": {
+      "SA": {
+        "currency": "SAR",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 10,
+        "repeat_is_cashback": true,
+        "min_order": null
+      },
+      "AE": {
+        "currency": "AED",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 10,
+        "repeat_is_cashback": true,
+        "min_order": null
+      }
+    }
+  },
+  {
+    "id": "noon-gcc-krr136",
+    "store": "noon-gcc",
+    "code": "KRR136",
+    "title": "كود خصم نون الخليج KRR136",
+    "description": "خصم 10% حتى 50 درهم / ريال للعميل الجديد، و5% حتى 10 دراهم / ريالات للعميل المتكرر (كاش باك)",
+    "discount": "10% حتى 50 درهم / ريال",
+    "url": "https://www.noon.com/saudi-ar/",
+    "terms": "خصم 10% حتى 50 درهم / ريال للعميل الجديد، و5% حتى 10 دراهم / ريالات للعميل المتكرر (كاش باك)",
+    "featured": false,
+    "verified": "2026-12-21",
+    "markets": {
+      "SA": {
+        "currency": "SAR",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 10,
+        "repeat_is_cashback": true,
+        "min_order": null
+      },
+      "AE": {
+        "currency": "AED",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 5,
+        "repeat_cap": 10,
+        "repeat_is_cashback": true,
+        "min_order": null
+      }
+    }
   },
   {
     "id": "defacto-d67",
@@ -226,12 +482,40 @@
     "terms": "خصم 10% على كل المتجر",
     "featured": false,
     "verified": "2026-12-20",
-    "currency": "EGP",
-    "new_pct": 10,
-    "new_cap": null,
-    "repeat_pct": 10,
-    "repeat_cap": null,
-    "repeat_is_cashback": false
+    "markets": {
+      "EG": {
+        "currency": "EGP",
+        "new_pct": 10,
+        "new_cap": null,
+        "repeat_pct": 10,
+        "repeat_cap": null,
+        "repeat_is_cashback": false,
+        "min_order": null
+      }
+    }
+  },
+  {
+    "id": "defacto-d32",
+    "store": "defacto",
+    "code": "D32",
+    "title": "كود خصم ديفاكتو D32",
+    "description": "خصم 10% على كل المتجر",
+    "discount": "10% على كل المتجر",
+    "url": "https://www.defacto.com.eg/ar-eg",
+    "terms": "خصم 10% على كل المتجر",
+    "featured": false,
+    "verified": "2026-12-21",
+    "markets": {
+      "EG": {
+        "currency": "EGP",
+        "new_pct": 10,
+        "new_cap": null,
+        "repeat_pct": 10,
+        "repeat_cap": null,
+        "repeat_is_cashback": false,
+        "min_order": null
+      }
+    }
   },
   {
     "id": "namshi-acc20",
@@ -244,12 +528,58 @@
     "terms": "خصم 5% على المنتجات المخفضة و20% على المنتجات غير المخفضة",
     "featured": false,
     "verified": "2026-12-20",
-    "currency": "SAR",
-    "new_pct": null,
-    "new_cap": null,
-    "repeat_pct": null,
-    "repeat_cap": null,
-    "repeat_is_cashback": false
+    "markets": {
+      "SA": {
+        "currency": "SAR",
+        "new_pct": null,
+        "new_cap": null,
+        "repeat_pct": null,
+        "repeat_cap": null,
+        "repeat_is_cashback": false,
+        "min_order": null
+      },
+      "AE": {
+        "currency": "AED",
+        "new_pct": null,
+        "new_cap": null,
+        "repeat_pct": null,
+        "repeat_cap": null,
+        "repeat_is_cashback": false,
+        "min_order": null
+      }
+    }
+  },
+  {
+    "id": "namshi-err30",
+    "store": "namshi",
+    "code": "ERR30",
+    "title": "كود خصم نمشي ERR30",
+    "description": "خصم 5% على المنتجات المخفضة و20% على المنتجات غير المخفضة",
+    "discount": "حتى 20%",
+    "url": "https://www.namshi.com/",
+    "terms": "خصم 5% على المنتجات المخفضة و20% على المنتجات غير المخفضة",
+    "featured": false,
+    "verified": "2026-12-21",
+    "markets": {
+      "SA": {
+        "currency": "SAR",
+        "new_pct": null,
+        "new_cap": null,
+        "repeat_pct": null,
+        "repeat_cap": null,
+        "repeat_is_cashback": false,
+        "min_order": null
+      },
+      "AE": {
+        "currency": "AED",
+        "new_pct": null,
+        "new_cap": null,
+        "repeat_pct": null,
+        "repeat_cap": null,
+        "repeat_is_cashback": false,
+        "min_order": null
+      }
+    }
   },
   {
     "id": "mumzworld-pse298",
@@ -262,11 +592,16 @@
     "terms": "خصم 10% حتى 50 درهم بحد أدنى للطلب 200 درهم، ويعمل 3 مرات لكل عميل طوال الحياة، ولا يشمل المناديل والحفاضات والحليب",
     "featured": false,
     "verified": "2026-12-20",
-    "currency": "AED",
-    "new_pct": 10,
-    "new_cap": 50,
-    "repeat_pct": 10,
-    "repeat_cap": 50,
-    "repeat_is_cashback": false
+    "markets": {
+      "AE": {
+        "currency": "AED",
+        "new_pct": 10,
+        "new_cap": 50,
+        "repeat_pct": 10,
+        "repeat_cap": 50,
+        "repeat_is_cashback": false,
+        "min_order": 200
+      }
+    }
   }
 ]
