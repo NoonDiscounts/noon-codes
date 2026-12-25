@@ -2,6 +2,8 @@
 """Regenerate sitemap.xml with per-URL lastmod taken from the last commit that touched each page file.
 Run inside a git checkout of the repo: python3 scripts/sitemap-lastmod.py"""
 import subprocess
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 PAGES = [("index.html", "/", "1.0"), ("noon-egypt.html", "/noon-egypt", "0.9"),
@@ -21,7 +23,13 @@ PAGES = [("index.html", "/", "1.0"), ("noon-egypt.html", "/noon-egypt", "0.9"),
          ("noon-installments.html", "/noon-installments", "0.7")]
 
 def lastmod(path):
-    out = subprocess.run(["git", "log", "-1", "--format=%cI", "--", path], capture_output=True, text=True)
+    # A page modified in the working tree (not yet committed) was changed
+    # today, even though git log still shows its previous commit.
+    dirty = subprocess.run(["git", "status", "--porcelain", "--", path],
+                           capture_output=True, text=True).stdout.strip()
+    if dirty:
+        return datetime.now(ZoneInfo("Africa/Cairo")).date().isoformat()
+    out = subprocess.run(["git", "log", "-1", "--format=%as", "--", path], capture_output=True, text=True)
     return out.stdout.strip()
 
 lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

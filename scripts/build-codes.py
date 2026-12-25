@@ -213,8 +213,7 @@ def small_card(c, attrs):
     return (
         f'<article class="coupon code-grid-small" style="--accent:{accent};--accent-ink:{ink};--mark:{mark}">'
         f'<div class="c-body"><div class="c-meta"><span class="badge">{esc(badge(c, attrs))}</span></div>'
-        f'<div class="chip">{esc(discount_text(c, attrs))}</div>'
-        f'<h3>{esc(c["code"])}</h3></div>'
+        f'<div class="chip">{esc(discount_text(c, attrs))}</div></div>'
         f'<div class="c-actions"><div class="code-box"><span class="code" aria-label="الكود {esc(c["code"])}">{esc(c["code"])}</span>'
         f'{copy_btn(c)}</div>{store_buttons(c, attrs)}</div></article>')
 
@@ -319,11 +318,25 @@ def render_table(attrs, page_text):
 
 
 MARKER_RE = re.compile(
-    r"<!--\s*codes:(grid|table|count|verified)\b([^>]*)-->.*?<!--\s*/codes\s*-->",
+    r"<!--\s*codes:(grid|table|count|verified)\b([^>]*)-->.*?<!--\s*/codes(?::\1)?\s*-->",
     re.S)
 
 
+def strip_jsonld_comments(text):
+    """Template markers must never leak into JSON-LD text: inside a
+    ld+json script, replace each marker pair with its generated body
+    (comments removed, value kept) so schema text matches visible text."""
+    def clean(m):
+        inner = re.sub(r"<!--\s*codes:(?:grid|table|count|verified)\b[^>]*-->(.*?)<!--\s*/codes\s*-->",
+                       r"\1", m.group(1), flags=re.S)
+        inner = re.sub(r"<!--.*?-->", "", inner, flags=re.S)
+        return m.group(0).replace(m.group(1), inner)
+    return re.sub(r'<script type="application/ld\+json">(.*?)</script>',
+                  clean, text, flags=re.S)
+
+
 def process(text):
+    text = strip_jsonld_comments(text)
     def repl(m):
         kind, raw_attrs = m.group(1), m.group(2)
         attrs = dict(re.findall(r'(\w+)=([^\s]+)', raw_attrs))
@@ -337,7 +350,7 @@ def process(text):
             sel = select(attrs) if attrs else CODES
             body = ar_date(max(c["verified"] for c in sel))
         open_tag = f"<!-- codes:{kind}{raw_attrs.rstrip()} -->"
-        return f"{open_tag}{body}<!-- /codes -->"
+        return f"{open_tag}{body}<!-- /codes:{kind} -->"
     return MARKER_RE.sub(repl, text)
 
 
