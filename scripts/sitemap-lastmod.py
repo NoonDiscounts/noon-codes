@@ -8,7 +8,17 @@ PAGES = [("index.html", "/", "1.0"), ("noon-egypt.html", "/noon-egypt", "0.9"),
          ("noon-saudi.html", "/noon-saudi", "0.8"), ("noon-uae.html", "/noon-uae", "0.8"),
          ("noon-offers.html", "/noon-offers", "0.8"), ("defacto.html", "/defacto", "0.8"),
          ("namshi.html", "/namshi", "0.8"), ("sivvi.html", "/sivvi", "0.8"), ("mumzworld.html", "/mumzworld", "0.8"),
-         ("code-not-working.html", "/code-not-working", "0.6")]
+         ("code-not-working.html", "/code-not-working", "0.6"),
+         ("noon-egypt-first-order.html", "/noon-egypt-first-order", "0.9"),
+         ("noon-egypt-today.html", "/noon-egypt-today", "0.9"),
+         ("noon-first-order.html", "/noon-first-order", "0.8"),
+         ("noon-today.html", "/noon-today", "0.9"),
+         ("noon-cashback.html", "/noon-cashback", "0.8"),
+         ("noon-existing-customers.html", "/noon-existing-customers", "0.7"),
+         ("noon-saudi-first-order.html", "/noon-saudi-first-order", "0.8"),
+         ("noon-uae-first-order.html", "/noon-uae-first-order", "0.8"),
+         ("noon-no-minimum.html", "/noon-no-minimum", "0.7"),
+         ("noon-installments.html", "/noon-installments", "0.7")]
 
 def lastmod(path):
     out = subprocess.run(["git", "log", "-1", "--format=%cI", "--", path], capture_output=True, text=True)
