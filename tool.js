@@ -10,6 +10,15 @@
   ];
   var COUNTRIES = { EG: 'مصر', SA: 'السعودية', AE: 'الإمارات' };
   var CURRENCIES = { EG: 'جنيه', SA: 'ريال', AE: 'درهم' };
+  var STORE_LINKS = {
+    'noon:EG': { label: 'اذهب إلى نون مصر', url: 'https://www.noon.com/egypt-ar/' },
+    'noon:SA': { label: 'اذهب إلى نون السعودية', url: 'https://www.noon.com/saudi-ar/' },
+    'noon:AE': { label: 'اذهب إلى نون الإمارات', url: 'https://www.noon.com/uae-ar/' },
+    'defacto:EG': { label: 'اذهب إلى ديفاكتو', url: 'https://www.defacto.com.eg/' },
+    'namshi:SA': { label: 'اذهب إلى نمشي السعودية', url: 'https://www.namshi.com/saudi-ar/' },
+    'namshi:AE': { label: 'اذهب إلى نمشي الإمارات', url: 'https://www.namshi.com/uae-ar/' },
+    'mumzworld:AE': { label: 'اذهب إلى ممزورلد', url: 'https://www.mumzworld.com/ar' }
+  };
 
   var country = root.getAttribute('data-default-country') || 'EG';
   var storeId = root.getAttribute('data-default-store') || 'noon';
@@ -47,6 +56,21 @@
       }
     }
     return out;
+  }
+
+  function storeButton(code) {
+    var fam = code.store.indexOf('noon') === 0 ? 'noon' : code.store;
+    var link = STORE_LINKS[fam + ':' + country];
+    if (!link) { return ''; }
+    return '<a class="btn btn-store" href="' + link.url + '" target="_blank" rel="noopener noreferrer sponsored">' + link.label + '</a>';
+  }
+
+  function discountText(entry) {
+    var m = entry.market;
+    if (m && m.new_pct !== null && m.new_pct !== undefined && m.new_cap) {
+      return m.new_pct + '% حتى ' + m.new_cap + ' ' + CURRENCIES[country];
+    }
+    return entry.code.discount;
   }
 
   function buildStores() {
@@ -226,7 +250,7 @@
       }
       html += '<div class="tool-actions">' +
         '<button type="button" class="btn-copy" data-copy="' + best.entry.code.code + '">نسخ</button>' +
-        '<a class="btn btn-store" href="' + best.entry.code.url + '" target="_blank" rel="noopener noreferrer sponsored">اذهب إلى المتجر</a>' +
+        storeButton(best.entry.code) +
         '</div>';
       resultBox.innerHTML = html;
     }
@@ -250,7 +274,7 @@
         typeCell = r.cashback ? 'كاش باك' : 'فوري';
       }
       rows += '<tr><td class="mono" data-label="الكود">' + r.entry.code.code + '</td>' +
-        '<td data-label="الخصم">' + r.entry.code.discount + '</td>' +
+        '<td data-label="الخصم">' + discountText(r.entry) + '</td>' +
         '<td data-label="هتوفر">' + saveCell + '</td>' +
         '<td data-label="النوع">' + typeCell + '</td>' +
         '<td data-label="نسخ"><button type="button" class="btn-copy" data-copy="' + r.entry.code.code + '">نسخ</button></td></tr>';

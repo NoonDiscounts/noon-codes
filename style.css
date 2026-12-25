@@ -16,7 +16,7 @@
 --fs1:13px;--fs2:15px;--fs3:17px;--fs4:22px;--fs5:30px;--fs6:46px
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:101px;-webkit-text-size-adjust:100%}
 html,body{max-width:100%}
 body{overflow-x:clip;margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-size:var(--fs3);-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto}
@@ -530,3 +530,27 @@ td.mono,td .mono{font-size:var(--fs4)}
 .tool-error{margin:0;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:12px 16px;font-size:var(--fs2)}
 .tool-trouble-link{text-align:center;margin:18px 0 0;font-weight:700}
 @media(min-width:768px){.tool-body{grid-template-columns:1fr 1fr}.tool-lead,.tool-result,.tool-table-wrap,.tool-table-note,.tool-legend,.tool-estimate,.tool-note,.tool-error{grid-column:1/-1}}
+
+/* ===== شبكة الأكواد العلوية (مولّدة من codes.json) ===== */
+.code-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 6px;color:var(--ink)}
+.code-grid>.coupon{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"logo meta" "logo title" "chip chip" "code code" "terms terms" "store store";gap:6px 12px;padding:14px 16px;align-items:center}
+.code-grid>.code-grid-primary{grid-column:1/-1;border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--yellow)}
+.code-grid>.code-grid-small{grid-template-areas:"meta meta" "title chip" "code code" "store store"}
+.code-grid .c-body,.code-grid .c-actions{display:contents}
+.code-grid .logo-tile{grid-area:logo}
+.code-grid .c-meta{grid-area:meta;margin:0;justify-self:start}
+.code-grid .c-body h3{grid-area:title;margin:0;line-height:1.5}
+.code-grid .chip{grid-area:chip;justify-self:start;margin:0;white-space:nowrap}
+.code-grid .code-box{grid-area:code}
+.code-grid .terms{grid-area:terms;margin:0}
+.code-grid .btn-store{grid-area:store;justify-content:center;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:12px;font-family:var(--font-d);font-weight:600}
+.code-grid .btn-store:hover{background:var(--ink);color:var(--yellow)}
+.code-grid .btn-store+.btn-store{grid-area:auto;grid-column:1/-1}
+.code-grid-more{margin:4px 0 14px;font-weight:700}
+.intent-links{margin:6px 0 14px;font-weight:700}
+@media(max-width:640px){.code-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.code-grid>.coupon{transition:none}}
+
+.hero-grid{grid-template-columns:minmax(0,1fr)}
+.code-grid-section{padding-top:8px}
+.code-grid-section .search-row{margin-top:0}

@@ -8,7 +8,7 @@
     "discount": "10% حتى 50 ج.م",
     "url": "https://www.noon.com/egypt-ar/",
     "terms": "خصم 10% حتى 50 جنيه للطلبات الجديدة، و5% حتى 25 جنيه للطلبات المتكررة (خصم فوري)",
-    "featured": true,
+    "featured": false,
     "verified": "2026-12-24",
     "markets": {
       "EG": {
@@ -27,17 +27,17 @@
     "store": "noon-egypt",
     "code": "ZWR",
     "title": "كود خصم نون مصر ZWR",
-    "description": "خصم 10% حتى 50 جنيه للطلبات الجديدة، و5% حتى 25 جنيه للطلبات المتكررة (خصم فوري)",
-    "discount": "10% حتى 50 ج.م",
+    "description": "خصم 10% حتى 150 جنيه للطلبات الجديدة، و5% حتى 25 جنيه للطلبات المتكررة (خصم فوري)",
+    "discount": "10% حتى 150 ج.م",
     "url": "https://www.noon.com/egypt-ar/",
-    "terms": "خصم 10% حتى 50 جنيه للطلبات الجديدة، و5% حتى 25 جنيه للطلبات المتكررة (خصم فوري)",
-    "featured": false,
+    "terms": "خصم 10% حتى 150 جنيه للطلبات الجديدة، و5% حتى 25 جنيه للطلبات المتكررة (خصم فوري)",
+    "featured": true,
     "verified": "2026-12-24",
     "markets": {
       "EG": {
         "currency": "EGP",
         "new_pct": 10,
-        "new_cap": 50,
+        "new_cap": 150,
         "repeat_pct": 5,
         "repeat_cap": 25,
         "repeat_is_cashback": false,
