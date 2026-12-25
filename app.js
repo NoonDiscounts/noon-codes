@@ -11,9 +11,9 @@ const STORES = {
   "noon-gcc":     { name: "نون الخليج", color: "#c2410c", about: "أكواد مخصصة لمتجر نون في دول الخليج.",
     links: [{ label: "نون السعودية", url: "https://www.noon.com/saudi-ar/" }, { label: "نون الإمارات", url: "https://www.noon.com/uae-ar/" }] },
   "defacto":      { name: "ديفاكتو", color: "#c2410c", about: "علامة أزياء تقدم ملابس للرجال والنساء والأطفال.",
-    links: [{ label: "ديفاكتو", url: "https://www.defacto.com.eg/ar-eg" }] },
+    links: [{ label: "ديفاكتو", url: "https://www.defacto.com.eg/" }] },
   "namshi":       { name: "نمشي", color: "#c2410c", about: "متجر إلكتروني للأزياء والجمال والأحذية في المنطقة.",
-    links: [{ label: "نمشي", url: "https://www.namshi.com/" }] },
+    links: [{ label: "نمشي السعودية", url: "https://www.namshi.com/saudi-ar/" }, { label: "نمشي الإمارات", url: "https://www.namshi.com/uae-ar/" }] },
   "mumzworld":    { name: "ممزورلد", color: "#c2410c", about: "متجر متخصص في مستلزمات الأمهات والأطفال.",
     links: [{ label: "ممزورلد", url: "https://www.mumzworld.com/ar" }] }
 };
@@ -26,7 +26,23 @@ const fmtDate = iso => { const d = new Date(iso + "T00:00:00"); return isNaN(d) 
  
 const verLabel = c => { const d = typeof c.verified === "string" ? fmtDate(c.verified) : ""; return d ? `آخر تحقق: ${d}` : "تم التحقق"; };
 const daysLeft = iso => Math.ceil((new Date(iso + "T23:59:59") - new Date()) / 86400000);
-const linksOf = c => c.url ? [{ label: STORES[c.store]?.name || "المتجر", url: c.url }] : (STORES[c.store]?.links || []); const codeStores = c => c.id === "noon-all-zv124" ? ["noon-ksa-uae", "noon-egypt"] : [c.store]; // ZV124 يعمل في مصر أيضاً رغم أن متجره الأساسي noon-ksa-uae، ويُحسب مرة واحدة في إجمالي 15 كوداً. // الكود ZV124 (noon-all-zv124) يعمل في مصر أيضاً رغم أن متجره الأساسي noon-ksa-uae، فيظهر في قائمتي مصر والسعودية والإمارات، ويُحسب مرة واحدة في إجمالي الأكواد (15). const codeStores = c => c.id === "noon-all-zv124" ? ["noon-ksa-uae", "noon-egypt"] : [c.store];
+const STORE_LINKS = {
+  "noon:EG": { label: "نون مصر", url: "https://www.noon.com/egypt-ar/" },
+  "noon:SA": { label: "نون السعودية", url: "https://www.noon.com/saudi-ar/" },
+  "noon:AE": { label: "نون الإمارات", url: "https://www.noon.com/uae-ar/" },
+  "defacto:EG": { label: "ديفاكتو", url: "https://www.defacto.com.eg/" },
+  "namshi:SA": { label: "نمشي السعودية", url: "https://www.namshi.com/saudi-ar/" },
+  "namshi:AE": { label: "نمشي الإمارات", url: "https://www.namshi.com/uae-ar/" },
+  "mumzworld:AE": { label: "ممزورلد", url: "https://www.mumzworld.com/ar" }
+};
+// زرار لكل سوق يعمل فيه الكود (حسب markets في codes.json)
+const linksOf = c => {
+  const fam = c.store.startsWith("noon") ? "noon" : c.store;
+  const links = Object.keys(c.markets || {}).map(m => STORE_LINKS[fam + ":" + m]).filter(Boolean);
+  return links.length ? links : (STORES[c.store]?.links || []);
+};
+// ZV124 يعمل في مصر أيضاً رغم أن متجره الأساسي noon-ksa-uae، فيظهر في قائمتي مصر والسعودية والإمارات، ويُحسب مرة واحدة في إجمالي الأكواد.
+const codeStores = c => c.id === "noon-all-zv124" ? ["noon-ksa-uae", "noon-egypt"] : [c.store];
 
 async function loadCodes() {
   try {
@@ -92,7 +108,7 @@ function filtered(q = query, store = activeStore) {
 function storeButtons(c) {
   const l = linksOf(c);
   return l.map(x => {
-    const t = l.length > 1 ? `اذهب إلى ${x.label}` : "اذهب إلى المتجر";
+    const t = `اذهب إلى ${x.label}`;
     return `<a class="btn btn-store" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer sponsored" aria-label="${esc(t)} (يفتح في نافذة جديدة)"><svg class="ic" width="20" height="20"><use href="#i-cart"/></svg>${esc(t)}</a>`;
   }).join("");
 }
@@ -103,7 +119,7 @@ function rowHTML(c, s) {
     <td class="mono" data-label="الكود">${esc(c.code)}</td>
     <td data-label="الخصم"><span class="chip">${esc(c.discount || "—")}</span></td>
     <td data-label="نسخ"><button class="btn-copy" type="button" data-code="${esc(c.code)}">نسخ</button></td>
-    <td data-label="الشروط"><details class="terms"><summary>الشروط</summary><p>${esc(c.description)}${c.terms ? ` <span class="muted">(${esc(c.terms)})</span>` : ""}</p>${storeButtons(c)}</details></td>`;
+    <td data-label="الشروط"><details class="terms"><summary>الشروط</summary><p>${esc(c.terms || c.description)}</p>${storeButtons(c)}</details></td>`;
 }
 function wireCard(el, c) {
   const cp = el.querySelector(".btn-copy");
