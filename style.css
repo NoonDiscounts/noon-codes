@@ -550,3 +550,7 @@ td.mono,td .mono{font-size:var(--fs4)}
 .intent-links{margin:6px 0 14px;font-weight:700}
 @media(max-width:640px){.code-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.code-grid>.coupon{transition:none}}
+
+.hero-grid{grid-template-columns:minmax(0,1fr)}
+.code-grid-section{padding-top:8px}
+.code-grid-section .search-row{margin-top:0}

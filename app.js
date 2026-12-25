@@ -59,7 +59,6 @@ async function loadCodes() {
   if (p.get("q")) { query = p.get("q"); $("q").value = query; }
   if (STORES[p.get("store")]) activeStore = p.get("store");
   renderStoreGrids();
-  try { renderHeroTicket(); } catch (_) {}
   setStore(activeStore, false);
   registerWebMCP();
 }
@@ -125,14 +124,6 @@ function wireCard(el, c) {
   const cp = el.querySelector(".btn-copy");
   cp.addEventListener("click", () => { copyCode(c.code); cp.textContent = "تم ✓"; cp.classList.add("is-copied"); setTimeout(() => { cp.textContent = "نسخ"; cp.classList.remove("is-copied"); }, 1800); });
   el.querySelectorAll(".btn-store").forEach(a => a.addEventListener("click", () => copyCode(c.code, "تم نسخ الكود وفتح المتجر: ")));
-}
-function renderHeroTicket() {
-  const c = allCodes.find(x => x.featured) || allCodes.find(x => x.store === "noon-egypt") || allCodes[0], box = $("heroTicket");
-  if (!c) { box.hidden = true; return; }
-  const s = STORES[c.store];
-  box.style.setProperty("--accent", s?.accent || "#feee00"); box.style.setProperty("--accent-ink", s?.ink || "#1c1c1c"); box.style.setProperty("--mark", s?.mark || "#1c1c1c");
-  box.innerHTML = `<p class="t-top">${logoImg(c.store)}<span>أحدث كود ${esc(s?.name || "")}</span></p><div class="code-box"><span class="code">${esc(c.code)}</span><button class="btn-copy" type="button">نسخ</button></div>${c.verified ? `<p class="ver vstamp" data-verified="${c.verified}"><svg class="ic" width="20" height="20"><use href="#i-check"/></svg>${verLabel(c)}</p>` : ""}${storeButtons(c)}`;
-  wireCard(box, c);
 }
 function render() {
   const list = filtered(), box = $("cards"), frag = document.createDocumentFragment();
