@@ -78,6 +78,9 @@ def parse_markets(attrs):
 
 def select(attrs):
     """Codes for a marker, primary first, then codes.json order."""
+    if attrs.get("codes"):  # explicit balanced list, in given order
+        by_code = {c["code"]: c for c in CODES}
+        return [by_code[x] for x in attrs["codes"].split(",") if x in by_code]
     store = attrs.get("store", "all")
     markets = parse_markets(attrs)
     out = []
@@ -330,13 +333,15 @@ def strip_jsonld_comments(text):
         inner = re.sub(r"<!--\s*codes:(?:grid|table|count|verified)\b[^>]*-->(.*?)<!--\s*/codes\s*-->",
                        r"\1", m.group(1), flags=re.S)
         inner = re.sub(r"<!--.*?-->", "", inner, flags=re.S)
+        # The strip consumes the marker, so re-sync the total-count phrase
+        # in schema text from codes.json on every build.
+        inner = re.sub(r"(أكواد كود تشيك الـ)\d+", r"\g<1>" + str(len(CODES)), inner)
         return m.group(0).replace(m.group(1), inner)
     return re.sub(r'<script type="application/ld\+json">(.*?)</script>',
                   clean, text, flags=re.S)
 
 
 def process(text):
-    text = strip_jsonld_comments(text)
     def repl(m):
         kind, raw_attrs = m.group(1), m.group(2)
         attrs = dict(re.findall(r'(\w+)=([^\s]+)', raw_attrs))
@@ -351,7 +356,9 @@ def process(text):
             body = ar_date(max(c["verified"] for c in sel))
         open_tag = f"<!-- codes:{kind}{raw_attrs.rstrip()} -->"
         return f"{open_tag}{body}<!-- /codes:{kind} -->"
-    return MARKER_RE.sub(repl, text)
+    # Replace markers first so counts/dates inside JSON-LD regenerate,
+    # then strip the HTML comments from ld+json keeping the fresh value.
+    return strip_jsonld_comments(MARKER_RE.sub(repl, text))
 
 
 def main(argv):
