@@ -180,4 +180,10 @@ User-agent: CitibotSiteCrawler
 Disallow: /
 
 
+User-agent: meta-webindexer
+Allow: /
+
+User-agent: meta-externalfetcher
+Allow: /
+
 Sitemap: https://noon-codes.com/sitemap.xml
