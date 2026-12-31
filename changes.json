@@ -37,6 +37,12 @@
       "detail": "اتشالت الشروط الإضافية لكود PSE298 (الحد الأدنى وعدد مرات الاستخدام والاستثناءات) من النشر"
     },
     {
+      "date": "2026-12-07",
+      "type": "page-added",
+      "code": null,
+      "detail": "اتضافت صفحتا سيفي وممزورلد"
+    },
+    {
       "date": "2026-11-26",
       "type": "code-added",
       "code": null,
@@ -58,7 +64,7 @@
       "date": "2026-11-19",
       "type": "code-added",
       "code": null,
-      "detail": "أول نشر للأكواد: RZ46 وZWR وJDF وKLP وRZ700 وZV148 وKRR143 وZV124 وXFF10 وXFF11 وMP88 وACC20 وPSE298"
+      "detail": "أول نشر للأكواد: RZ46 وZWR وH28 وJDF وKLP وXFF10 وRZ700 وZV148 وKRR143 وZV124 وXFF11 وMP88 وD57 وACC20 وPSE298"
     }
   ],
   "snapshot": {
