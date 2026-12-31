@@ -381,6 +381,7 @@ def main(argv):
 # --- AI-citation artifacts (sitemap/md/feed/llms-full/changes) ---
 from email.utils import format_datetime
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 import xml.sax.saxutils as _sx
 
 PAGES = [  # file, path, priority, datePublished (first publication, fixed)
@@ -420,8 +421,7 @@ def latest_verified():
 def dates_line(c):
     listed = c.get("listed_since") or "غير معروف"
     listed_ar = ar_date(listed) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(listed)) else listed
-    return (f'<span class="ver code-dates">مدرج منذ: {listed_ar} · '
-            f'مؤكد في: {ar_date(c["verified"])}</span>')
+    return f'<span class="code-dates">مدرج منذ: {listed_ar}</span>'
 
 
 def fix_page_meta(text, fname):
@@ -449,7 +449,7 @@ def fix_page_meta(text, fname):
 
 def snapshot():
     return {c["code"]: {k: c.get(k) for k in
-            ("store", "title", "description", "discount", "terms", "featured", "markets")}
+            ("store", "title", "description", "discount", "terms", "featured", "markets", "verified")}
             for c in CODES}
 
 
@@ -457,7 +457,7 @@ def update_changes():
     p = ROOT / "changes.json"
     data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"entries": [], "snapshot": {}}
     old, new = data.get("snapshot", {}), snapshot()
-    today = latest_verified()
+    today = datetime.now(ZoneInfo("Africa/Cairo")).date().isoformat()
     for code in sorted(set(new) - set(old)):
         if old:  # first seed is backfilled by hand from git, not auto-added
             data["entries"].append({"date": today, "type": "code-added", "code": code,
@@ -466,9 +466,18 @@ def update_changes():
         data["entries"].append({"date": today, "type": "code-removed", "code": code,
                                 "detail": f"اتشال كود {code}"})
     for code in sorted(set(old) & set(new)):
-        if old[code] != new[code]:
+        o = {k: v for k, v in old[code].items() if k != "verified"}
+        n = {k: v for k, v in new[code].items() if k != "verified"}
+        if o != n:
             data["entries"].append({"date": today, "type": "terms-changed", "code": code,
                                     "detail": f"اتغيرت شروط كود {code}: {new[code]['terms']}"})
+    advanced = [c["code"] for c in CODES
+                if old.get(c["code"], {}).get("verified")
+                and c["verified"] > old[c["code"]]["verified"]]
+    if advanced:
+        names = "كلها" if len(advanced) == len(CODES) else " و".join(advanced)
+        data["entries"].append({"date": today, "type": "daily-verification", "code": None,
+                                "detail": f"تحقق يومي: الأكواد {names} اتأكدت"})
     data["snapshot"] = new
     data["entries"].sort(key=lambda e: e["date"], reverse=True)
     p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -592,6 +601,19 @@ def gen_md():
             out += ["## الأسئلة الشائعة", ""]
             for q, a in faqs:
                 out += [f"### {q}", "", a, ""]
+        if fname == "index.html":
+            out += ["## روابط", "",
+                    f"عدد الأكواد: {len(CODES)}",
+                    "- البيانات (JSON): https://noon-codes.com/codes.json",
+                    "- أكواد ديفاكتو: https://noon-codes.com/defacto",
+                    "- أكواد نمشي: https://noon-codes.com/namshi",
+                    "- أكواد سيفي: https://noon-codes.com/sivvi",
+                    "- فيسبوك: https://www.facebook.com/codecheck.eg",
+                    "- انستجرام: https://www.instagram.com/codecheck.eg",
+                    "- تيك توك: https://www.tiktok.com/@noon.eg.c",
+                    "- X: https://x.com/nooncodegy",
+                    "- تيليجرام: https://t.me/+5mHsisvzLKs3OGU0",
+                    "- واتساب: https://wa.me/201203184772", ""]
         md_name = "index.md" if fname == "index.html" else fname.replace(".html", ".md")
         (ROOT / md_name).write_text("\n".join(out), encoding="utf-8")
 

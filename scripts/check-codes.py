@@ -222,7 +222,7 @@ check(bool(changes.get("entries")) and set(changes.get("snapshot", {})) == set(A
       "changes.json: entries/snapshot incomplete")
 for c in CODES:
     check(bool(c.get("listed_since")), f"{c['code']}: listed_since missing")
-check("مدرج منذ" in all_html and "مؤكد في" in all_html, "listed/confirmed lines missing")
+check("مدرج منذ" in all_html and "مؤكد في" not in all_html, "listed-since line missing or confirmed-in duplicated")
 for name in ("changes.html", "how-we-check.html"):
     text = read(name) or ""
     title = re.search(r"<title>(.*?)</title>", text, re.S).group(1)
