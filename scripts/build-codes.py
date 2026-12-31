@@ -382,6 +382,7 @@ def main(argv):
 from email.utils import format_datetime
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
+import subprocess
 import xml.sax.saxutils as _sx
 
 PAGES = [  # file, path, priority, datePublished (first publication, fixed)
@@ -453,30 +454,46 @@ def snapshot():
             for c in CODES}
 
 
+def commit_date():
+    """Date (Africa/Cairo) of the git HEAD commit, for non-verification
+    change entries. Falls back to the latest verified date outside a
+    git checkout, never to the script-run date."""
+    try:
+        ts = subprocess.run(["git", "log", "-1", "--format=%ct"], cwd=ROOT,
+                            capture_output=True, text=True, timeout=10)
+        if ts.returncode == 0 and ts.stdout.strip():
+            return datetime.fromtimestamp(int(ts.stdout.strip()),
+                                          ZoneInfo("Africa/Cairo")).date().isoformat()
+    except (OSError, ValueError, subprocess.SubprocessError):
+        pass
+    return latest_verified()
+
+
 def update_changes():
     p = ROOT / "changes.json"
     data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"entries": [], "snapshot": {}}
     old, new = data.get("snapshot", {}), snapshot()
-    today = datetime.now(ZoneInfo("Africa/Cairo")).date().isoformat()
+    cdate = commit_date()
     for code in sorted(set(new) - set(old)):
         if old:  # first seed is backfilled by hand from git, not auto-added
-            data["entries"].append({"date": today, "type": "code-added", "code": code,
+            data["entries"].append({"date": cdate, "type": "code-added", "code": code,
                                     "detail": f"اتضاف كود {code}"})
     for code in sorted(set(old) - set(new)):
-        data["entries"].append({"date": today, "type": "code-removed", "code": code,
+        data["entries"].append({"date": cdate, "type": "code-removed", "code": code,
                                 "detail": f"اتشال كود {code}"})
     for code in sorted(set(old) & set(new)):
         o = {k: v for k, v in old[code].items() if k != "verified"}
         n = {k: v for k, v in new[code].items() if k != "verified"}
         if o != n:
-            data["entries"].append({"date": today, "type": "terms-changed", "code": code,
+            data["entries"].append({"date": cdate, "type": "terms-changed", "code": code,
                                     "detail": f"اتغيرت شروط كود {code}: {new[code]['terms']}"})
     advanced = [c["code"] for c in CODES
                 if old.get(c["code"], {}).get("verified")
                 and c["verified"] > old[c["code"]]["verified"]]
     if advanced:
         names = "كلها" if len(advanced) == len(CODES) else " و".join(advanced)
-        data["entries"].append({"date": today, "type": "daily-verification", "code": None,
+        data["entries"].append({"date": latest_verified(), "type": "daily-verification",
+                                "code": None,
                                 "detail": f"تحقق يومي: الأكواد {names} اتأكدت"})
     data["snapshot"] = new
     data["entries"].sort(key=lambda e: e["date"], reverse=True)
