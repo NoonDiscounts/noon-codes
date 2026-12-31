@@ -95,3 +95,17 @@
 ### هل يعمل الكود مع التقسيط؟
 
 الكود بيتحسب الأول على السلة، وبعدين الباقي بيتقسم على التقسيط، في مصر والسعودية والإمارات. لكن الكود لا يُجمع مع كاش باك آخر ولا عروض البنوك.
+
+## روابط
+
+عدد الأكواد: 22
+- البيانات (JSON): https://noon-codes.com/codes.json
+- أكواد ديفاكتو: https://noon-codes.com/defacto
+- أكواد نمشي: https://noon-codes.com/namshi
+- أكواد سيفي: https://noon-codes.com/sivvi
+- فيسبوك: https://www.facebook.com/codecheck.eg
+- انستجرام: https://www.instagram.com/codecheck.eg
+- تيك توك: https://www.tiktok.com/@noon.eg.c
+- X: https://x.com/nooncodegy
+- تيليجرام: https://t.me/+5mHsisvzLKs3OGU0
+- واتساب: https://wa.me/201203184772

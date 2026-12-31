@@ -19,10 +19,40 @@
       "detail": "اتضافت 7 أكواد: PZ228 وPZ240 وPZ227 وKHH15 وKRR136 وD32 وERR30، واتضافت صفحة الكود مش راضي يتطبق"
     },
     {
+      "date": "2026-12-08",
+      "type": "terms-changed",
+      "code": "PSE298",
+      "detail": "رجعت شروط كود PSE298 للنشر: حد أدنى للطلب 200 درهم، ويعمل 3 مرات لكل عميل طوال الحياة، ولا يشمل المناديل والحفاضات والحليب"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "terms-changed",
+      "code": null,
+      "detail": "أعيدت صياغة شروط كل الأكواد الموجودة وقتها في codes.json بصيغة موحدة"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "terms-changed",
+      "code": "PSE298",
+      "detail": "اتشالت الشروط الإضافية لكود PSE298 (الحد الأدنى وعدد مرات الاستخدام والاستثناءات) من النشر"
+    },
+    {
       "date": "2026-11-26",
       "type": "code-added",
       "code": null,
       "detail": "اتضاف كودا HZ8 وD67"
+    },
+    {
+      "date": "2026-11-26",
+      "type": "code-removed",
+      "code": null,
+      "detail": "اتشال كودا H28 وD57 واتستبدلوا بـHZ8 وD67"
+    },
+    {
+      "date": "2026-11-26",
+      "type": "terms-changed",
+      "code": "PSE298",
+      "detail": "اتضافت شروط كود PSE298: حد أدنى للطلب 200 درهم، ويعمل 3 مرات لكل عميل طوال الحياة، ولا يشمل المناديل والحفاضات والحليب"
     },
     {
       "date": "2026-11-19",
@@ -49,7 +79,8 @@
           "repeat_is_cashback": false,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "ZWR": {
       "store": "noon-egypt",
@@ -68,7 +99,8 @@
           "repeat_is_cashback": false,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "HZ8": {
       "store": "noon-egypt",
@@ -87,7 +119,8 @@
           "repeat_is_cashback": false,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "JDF": {
       "store": "noon-egypt",
@@ -106,7 +139,8 @@
           "repeat_is_cashback": false,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "KLP": {
       "store": "noon-egypt",
@@ -125,7 +159,8 @@
           "repeat_is_cashback": false,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "RZ700": {
       "store": "noon-egypt",
@@ -144,7 +179,8 @@
           "repeat_is_cashback": false,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "PZ228": {
       "store": "noon-egypt",
@@ -163,7 +199,8 @@
           "repeat_is_cashback": false,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "PZ240": {
       "store": "noon-egypt",
@@ -182,7 +219,8 @@
           "repeat_is_cashback": false,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "PZ227": {
       "store": "noon-egypt",
@@ -201,7 +239,8 @@
           "repeat_is_cashback": false,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "ZV148": {
       "store": "noon-ksa-uae",
@@ -229,7 +268,8 @@
           "repeat_is_cashback": true,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "KRR143": {
       "store": "noon-ksa-uae",
@@ -257,7 +297,8 @@
           "repeat_is_cashback": true,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "ZV124": {
       "store": "noon-ksa-uae",
@@ -294,7 +335,8 @@
           "repeat_is_cashback": true,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "XFF10": {
       "store": "noon-gcc",
@@ -322,7 +364,8 @@
           "repeat_is_cashback": true,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "XFF11": {
       "store": "noon-gcc",
@@ -350,7 +393,8 @@
           "repeat_is_cashback": true,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "MP88": {
       "store": "noon-gcc",
@@ -378,7 +422,8 @@
           "repeat_is_cashback": true,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "KHH15": {
       "store": "noon-gcc",
@@ -406,7 +451,8 @@
           "repeat_is_cashback": true,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "KRR136": {
       "store": "noon-gcc",
@@ -434,7 +480,8 @@
           "repeat_is_cashback": true,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "D67": {
       "store": "defacto",
@@ -453,7 +500,8 @@
           "repeat_is_cashback": false,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "D32": {
       "store": "defacto",
@@ -472,7 +520,8 @@
           "repeat_is_cashback": false,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "ACC20": {
       "store": "namshi",
@@ -500,7 +549,8 @@
           "repeat_is_cashback": false,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "ERR30": {
       "store": "namshi",
@@ -528,7 +578,8 @@
           "repeat_is_cashback": false,
           "min_order": null
         }
-      }
+      },
+      "verified": "2026-12-31"
     },
     "PSE298": {
       "store": "mumzworld",
@@ -547,7 +598,8 @@
           "repeat_is_cashback": false,
           "min_order": 200
         }
-      }
+      },
+      "verified": "2026-12-31"
     }
   }
 }
