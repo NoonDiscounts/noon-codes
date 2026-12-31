@@ -203,7 +203,7 @@ def card(c, attrs, extra_class=""):
         f'<article class="coupon{extra_class}" style="--accent:{accent};--accent-ink:{ink};--mark:{mark}">'
         f'<span class="logo-tile" style="--mark:{mark}"><span class="ava-mark" aria-hidden="true">{ava}</span>'
         f'<img src="{logo}" alt="شعار {esc(badge(c, attrs))}" width="44" height="44" loading="lazy" decoding="async" onerror="this.remove()" /></span>'
-        f'<div class="c-body"><div class="c-meta"><span class="badge">{esc(badge(c, attrs))}</span>{vstamp(c)}</div>'
+        f'<div class="c-body"><div class="c-meta"><span class="badge">{esc(badge(c, attrs))}</span>{vstamp(c)}{dates_line(c)}</div>'
         f'<div class="chip">{esc(discount_text(c, attrs))}</div>'
         f'<h3>{esc(title)}</h3>'
         f'<details class="terms"><summary>الشروط والتفاصيل</summary><p>{esc(terms_text(c, attrs))}</p></details></div>'
@@ -215,7 +215,7 @@ def small_card(c, attrs):
     accent, ink, mark, logo, ava = STORE_STYLE[c["store"]]
     return (
         f'<article class="coupon code-grid-small" style="--accent:{accent};--accent-ink:{ink};--mark:{mark}">'
-        f'<div class="c-body"><div class="c-meta"><span class="badge">{esc(badge(c, attrs))}</span></div>'
+        f'<div class="c-body"><div class="c-meta"><span class="badge">{esc(badge(c, attrs))}</span>{dates_line(c)}</div>'
         f'<div class="chip">{esc(discount_text(c, attrs))}</div></div>'
         f'<div class="c-actions"><div class="code-box"><span class="code" aria-label="الكود {esc(c["code"])}">{esc(c["code"])}</span>'
         f'{copy_btn(c)}</div>{store_buttons(c, attrs)}</div></article>')
@@ -262,7 +262,7 @@ def table_rows(codes, attrs, variant):
                 f'<span class="logo-tile" style="--mark:{mark}"><span class="ava-mark" aria-hidden="true">{ava}</span>'
                 f'<img src="{logo}" alt="شعار {esc(badge(c, attrs))}" width="44" height="44" loading="lazy" decoding="async" onerror="this.remove()" /></span>'
                 f'<span><b>{esc(badge(c, attrs))}</b>'
-                f'<time class="vstamp" data-verified="{c["verified"]}" datetime="{c["verified"]}">آخر تحقق: {ar_date(c["verified"])}</time></span></span></td>'
+                f'<time class="vstamp" data-verified="{c["verified"]}" datetime="{c["verified"]}">آخر تحقق: {ar_date(c["verified"])}</time>{dates_line(c)}</span></span></td>'
                 f'<td class="mono" data-label="الكود">{esc(c["code"])}</td>'
                 f'<td data-label="الخصم"><span class="chip">{esc(discount_text(c, attrs))}</span></td>'
                 f'<td data-label="نسخ">{copy_btn(c)}</td>'
@@ -275,14 +275,14 @@ def table_rows(codes, attrs, variant):
                 f'<td data-label="الخصم">{esc(terms_text(c, attrs))}</td>'
                 f'<td data-label="الدولة">{" و".join(MARKET_NAME[m] for m in code_markets(c, attrs))}</td>'
                 f'<td data-label="آخر تحقق"><time class="vstamp" data-verified="{c["verified"]}" '
-                f'datetime="{c["verified"]}">{ar_date(c["verified"])}</time></td>'
+                f'datetime="{c["verified"]}">{ar_date(c["verified"])}</time>{dates_line(c)}</td>'
                 f'<td data-label="نسخ">{copy_btn(c, "نسخ الكود")}</td></tr>')
         elif variant == "noon":
             rows.append(
                 f'<tr><td class="mono">{esc(c["code"])}</td>'
                 f'<td>{esc(terms_text(c, attrs))}</td>'
                 f'<td>{esc(scope_text(c, attrs))}</td>'
-                f'<td>{ar_date(c["verified"])}</td>'
+                f'<td>{ar_date(c["verified"])}{dates_line(c)}</td>'
                 f'<td>{copy_btn(c, "نسخ الكود")}</td></tr>')
         else:  # default / table-only / status
             rows.append(
@@ -290,7 +290,7 @@ def table_rows(codes, attrs, variant):
                 f'<td data-label="الخصم">{esc(terms_text(c, attrs))}</td>'
                 f'<td data-label="الشروط">يعمل في {esc(badge(c, attrs))}</td>'
                 f'<td data-label="آخر تحقق"><time class="vstamp" data-verified="{c["verified"]}" '
-                f'datetime="{c["verified"]}">{ar_date(c["verified"])}</time></td>'
+                f'datetime="{c["verified"]}">{ar_date(c["verified"])}</time>{dates_line(c)}</td>'
                 f'<td data-label="نسخ">{copy_btn(c, "نسخ الكود")}</td></tr>')
     return "".join(rows)
 
@@ -341,7 +341,7 @@ def strip_jsonld_comments(text):
                   clean, text, flags=re.S)
 
 
-def process(text):
+def process(text, fname=None):
     def repl(m):
         kind, raw_attrs = m.group(1), m.group(2)
         attrs = dict(re.findall(r'(\w+)=([^\s]+)', raw_attrs))
@@ -358,23 +358,260 @@ def process(text):
         return f"{open_tag}{body}<!-- /codes:{kind} -->"
     # Replace markers first so counts/dates inside JSON-LD regenerate,
     # then strip the HTML comments from ld+json keeping the fresh value.
-    return strip_jsonld_comments(MARKER_RE.sub(repl, text))
+    return fix_page_meta(strip_jsonld_comments(MARKER_RE.sub(repl, text)), fname)
 
 
 def main(argv):
     files = [Path(a) for a in argv] or sorted(ROOT.glob("*.html"))
     changed = []
     for f in files:
-        text = f.read_text(encoding="utf-8")
-        if "codes:" not in text:
+        if f.name == "404.html":
             continue
-        new = process(text)
+        text = f.read_text(encoding="utf-8")
+        new = process(text, f.name)
         if new != text:
             f.write_text(new, encoding="utf-8")
             changed.append(f.name)
+    gen_artifacts()
     print("build-codes: updated " + (", ".join(changed) if changed else "nothing (already up to date)"))
     return 0
 
+
+
+# --- AI-citation artifacts (sitemap/md/feed/llms-full/changes) ---
+from email.utils import format_datetime
+from datetime import datetime, timezone
+import xml.sax.saxutils as _sx
+
+PAGES = [  # file, path, priority, datePublished (first publication, fixed)
+    ("index.html", "/", "1.0", "2026-11-19"),
+    ("noon-egypt.html", "/noon-egypt", "0.9", "2026-11-26"),
+    ("noon-saudi.html", "/noon-saudi", "0.8", "2026-11-26"),
+    ("noon-uae.html", "/noon-uae", "0.8", "2026-11-26"),
+    ("noon-offers.html", "/noon-offers", "0.8", "2026-11-26"),
+    ("defacto.html", "/defacto", "0.8", "2026-11-28"),
+    ("namshi.html", "/namshi", "0.8", "2026-11-28"),
+    ("sivvi.html", "/sivvi", "0.8", "2026-12-07"),
+    ("mumzworld.html", "/mumzworld", "0.8", "2026-12-07"),
+    ("code-not-working.html", "/code-not-working", "0.6", "2026-12-21"),
+    ("noon-egypt-first-order.html", "/noon-egypt-first-order", "0.9", "2026-12-25"),
+    ("noon-egypt-today.html", "/noon-egypt-today", "0.9", "2026-12-25"),
+    ("noon-first-order.html", "/noon-first-order", "0.8", "2026-12-25"),
+    ("noon-today.html", "/noon-today", "0.9", "2026-12-25"),
+    ("noon-cashback.html", "/noon-cashback", "0.8", "2026-12-25"),
+    ("noon-existing-customers.html", "/noon-existing-customers", "0.7", "2026-12-25"),
+    ("noon-saudi-first-order.html", "/noon-saudi-first-order", "0.8", "2026-12-25"),
+    ("noon-uae-first-order.html", "/noon-uae-first-order", "0.8", "2026-12-25"),
+    ("noon-no-minimum.html", "/noon-no-minimum", "0.7", "2026-12-25"),
+    ("noon-installments.html", "/noon-installments", "0.7", "2026-12-25"),
+    ("changes.html", "/changes", "0.5", "2026-12-31"),
+    ("how-we-check.html", "/how-we-check", "0.5", "2026-12-31"),
+]
+PAGE_BY_FILE = {p[0]: p for p in PAGES}
+STORE_PAGE = {"noon-egypt": "/noon-egypt", "noon-ksa-uae": "/noon-saudi",
+              "noon-gcc": "/noon-uae", "defacto": "/defacto",
+              "namshi": "/namshi", "mumzworld": "/mumzworld"}
+
+
+def latest_verified():
+    return max(c["verified"] for c in CODES)
+
+
+def dates_line(c):
+    listed = c.get("listed_since") or "غير معروف"
+    listed_ar = ar_date(listed) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(listed)) else listed
+    return (f'<span class="ver code-dates">مدرج منذ: {listed_ar} · '
+            f'مؤكد في: {ar_date(c["verified"])}</span>')
+
+
+def fix_page_meta(text, fname):
+    """datePublished fixed from manifest, dateModified = latest verified,
+    publishingPrinciples in Organization, footer links. Idempotent."""
+    page = PAGE_BY_FILE.get(fname)
+    if page:
+        text = re.sub(r'("datePublished"\s*:\s*")[^"]+"',
+                      r"\g<1>" + page[3] + '"', text)
+        text = re.sub(r'("dateModified"\s*:\s*")[^"]+"',
+                      r"\g<1>" + latest_verified() + '"', text)
+        if '"dateModified"' not in text:  # WebPage node without it
+            text = re.sub(r'("datePublished"\s*:\s*"[^"]+")',
+                          r'\1, "dateModified": "' + latest_verified() + '"', text, count=1)
+    if "publishingPrinciples" not in text:
+        text = re.sub(r'("@type"\s*:\s*"Organization"\s*,)',
+                      r'\1 "publishingPrinciples": "https://noon-codes.com/how-we-check",',
+                      text, count=1)
+    if '<li><a href="/how-we-check">' not in text:
+        text = re.sub(r'(<li><a href="/?#faq">الأسئلة الشائعة</a></li>)</ul>',
+                      r'\1<li><a href="/how-we-check">إزاي بنتحقق من الأكواد</a></li>'
+                      r'<li><a href="/changes">سجل التغييرات</a></li></ul>', text, count=1)
+    return text
+
+
+def snapshot():
+    return {c["code"]: {k: c.get(k) for k in
+            ("store", "title", "description", "discount", "terms", "featured", "markets")}
+            for c in CODES}
+
+
+def update_changes():
+    p = ROOT / "changes.json"
+    data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"entries": [], "snapshot": {}}
+    old, new = data.get("snapshot", {}), snapshot()
+    today = latest_verified()
+    for code in sorted(set(new) - set(old)):
+        if old:  # first seed is backfilled by hand from git, not auto-added
+            data["entries"].append({"date": today, "type": "code-added", "code": code,
+                                    "detail": f"اتضاف كود {code}"})
+    for code in sorted(set(old) - set(new)):
+        data["entries"].append({"date": today, "type": "code-removed", "code": code,
+                                "detail": f"اتشال كود {code}"})
+    for code in sorted(set(old) & set(new)):
+        if old[code] != new[code]:
+            data["entries"].append({"date": today, "type": "terms-changed", "code": code,
+                                    "detail": f"اتغيرت شروط كود {code}: {new[code]['terms']}"})
+    data["snapshot"] = new
+    data["entries"].sort(key=lambda e: e["date"], reverse=True)
+    p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    items = "".join(
+        f'<li><time datetime="{e["date"]}">{ar_date(e["date"])}</time> — {esc(e["detail"])}</li>'
+        for e in data["entries"])
+    cp = ROOT / "changes.html"
+    if cp.exists():
+        t = cp.read_text(encoding="utf-8")
+        t = re.sub(r"(<!-- changes:list -->).*?(<!-- /changes:list -->)",
+                   r"\g<1><ul>" + items + r"</ul>\g<2>", t, flags=re.S)
+        cp.write_text(t, encoding="utf-8")
+    return data
+
+
+def gen_sitemap():
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for f, path, pr, _pub in PAGES:
+        text = (ROOT / f).read_text(encoding="utf-8")
+        m = re.search(r'"dateModified"\s*:\s*"([^"]+)"', text)
+        lastmod = m.group(1) if m else latest_verified()
+        lines.append(f'  <url><loc>https://noon-codes.com{path}</loc>'
+                     f'<lastmod>{lastmod}</lastmod><priority>{pr}</priority></url>')
+    lines.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def gen_llms_full():
+    out = ["# كود تشيك — كل الأكواد الفعّالة وشروطها", "",
+           f"آخر تحقق: {latest_verified()}",
+           f"عدد الأكواد: {len(CODES)}",
+           "الموقع: https://noon-codes.com/",
+           "البيانات (JSON): https://noon-codes.com/codes.json",
+           "سجل التغييرات: https://noon-codes.com/changes",
+           "طريقة التحقق: https://noon-codes.com/how-we-check", ""]
+    for c in CODES:
+        countries = "، ".join(MARKET_NAME[m] for m in c.get("markets", {}))
+        out += [f"## {c['code']} — {STORE_NAME.get(c['store'], c['store'])}",
+                f"- الكود: {c['code']}",
+                f"- المتجر: {STORE_NAME.get(c['store'], c['store'])}",
+                f"- البلد: {countries}",
+                f"- الخصم: {c['discount']}",
+                f"- الشروط: {c['terms']}",
+                f"- مدرج منذ: {c.get('listed_since') or 'غير معروف'}",
+                f"- مؤكد في: {c['verified']}",
+                f"- صفحة الكود: https://noon-codes.com{STORE_PAGE.get(c['store'], '/noon-offers')}",
+                ""]
+    (ROOT / "llms-full.txt").write_text("\n".join(out), encoding="utf-8")
+
+
+def gen_feed():
+    items = []
+    for c in CODES:
+        dt = datetime.fromisoformat(c["verified"]).replace(tzinfo=timezone.utc)
+        link = "https://noon-codes.com" + STORE_PAGE.get(c["store"], "/noon-offers")
+        items.append(
+            "  <item>\n"
+            f"    <title>{_sx.escape(c['title'])}</title>\n"
+            f"    <link>{link}</link>\n"
+            f'    <guid isPermaLink="false">{c["code"]}-{c["verified"]}</guid>\n'
+            f"    <pubDate>{format_datetime(dt)}</pubDate>\n"
+            f"    <description>{_sx.escape(c['description'])} — الشروط: {_sx.escape(c['terms'])}"
+            f" — مؤكد في {c['verified']}</description>\n  </item>")
+    feed = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0"><channel>\n'
+            "  <title>كود تشيك — آخر الأكواد المؤكدة</title>\n"
+            "  <link>https://noon-codes.com/</link>\n"
+            "  <description>أكواد خصم نون وديفاكتو ونمشي وممزورلد مع تاريخ آخر تحقق لكل كود</description>\n"
+            "  <language>ar</language>\n" + "\n".join(items) + "\n</channel></rss>\n")
+    (ROOT / "feed.xml").write_text(feed, encoding="utf-8")
+
+
+def _text_of(htmlfrag):
+    t = re.sub(r"<script.*?</script>", " ", htmlfrag, flags=re.S)
+    t = re.sub(r"<!--.*?-->", " ", t, flags=re.S)
+    t = re.sub(r"<[^>]+>", " ", t)
+    return re.sub(r"\s+", " ", html.unescape(t)).strip()
+
+
+def gen_md():
+    by_code = {c["code"]: c for c in CODES}
+    for fname, path, _pr, pub in PAGES:
+        text = (ROOT / fname).read_text(encoding="utf-8")
+        title = _text_of(re.search(r"<title>(.*?)</title>", text, re.S).group(1))
+        h1 = _text_of(re.search(r"<h1[^>]*>(.*?)</h1>", text, re.S).group(1))
+        lead_m = re.search(r'<p class="lead">(.*?)</p>', text, re.S)
+        out = [f"# {h1}", "", f"العنوان: {title}",
+               f"الرابط: https://noon-codes.com{path}",
+               f"تاريخ النشر: {pub}",
+               f"آخر تعديل: {latest_verified()}", ""]
+        if lead_m:
+            out += [_text_of(lead_m.group(1)), ""]
+        seen = []
+        for code in re.findall(r'data-code="([A-Z0-9]+)"', text):
+            if code in by_code and code not in seen:
+                seen.append(code)
+        if seen:
+            out += ["## الأكواد في الصفحة", "",
+                    "| الكود | المتجر | البلد | الخصم | الشروط | مدرج منذ | مؤكد في |",
+                    "| --- | --- | --- | --- | --- | --- | --- |"]
+            for code in seen:
+                c = by_code[code]
+                countries = " و".join(MARKET_NAME[m] for m in c.get("markets", {}))
+                out.append(f"| `{code}` | {STORE_NAME.get(c['store'], c['store'])} | {countries} "
+                           f"| {c['discount']} | {c['terms']} | {c.get('listed_since') or 'غير معروف'} "
+                           f"| {c['verified']} |")
+            out.append("")
+        faqs = []
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
+            try:
+                data = json.loads(block)
+            except json.JSONDecodeError:
+                continue
+            nodes = data.get("@graph", [data])
+            for node in nodes:
+                if node.get("@type") == "FAQPage":
+                    for q in node.get("mainEntity", []):
+                        faqs.append((q.get("name", ""), q.get("acceptedAnswer", {}).get("text", "")))
+        if faqs:
+            out += ["## الأسئلة الشائعة", ""]
+            for q, a in faqs:
+                out += [f"### {q}", "", a, ""]
+        md_name = "index.md" if fname == "index.html" else fname.replace(".html", ".md")
+        (ROOT / md_name).write_text("\n".join(out), encoding="utf-8")
+
+
+def gen_artifacts():
+    update_changes()
+    gen_sitemap()
+    gen_llms_full()
+    gen_feed()
+    gen_md()
+    llms = ROOT / "llms.txt"
+    t = llms.read_text(encoding="utf-8")
+    for line in ["- [كل الأكواد وشروطها نصيًا](https://noon-codes.com/llms-full.txt)",
+                 "- [خلاصة RSS](https://noon-codes.com/feed.xml)",
+                 "- [سجل التغييرات](https://noon-codes.com/changes)",
+                 "- [طريقة التحقق من الأكواد](https://noon-codes.com/how-we-check)"]:
+        url = re.search(r"\((https://[^)]+)\)", line).group(1)
+        if url not in t:
+            t = t.rstrip() + "\n" + line + "\n"
+    llms.write_text(t, encoding="utf-8")
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

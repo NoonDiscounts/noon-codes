@@ -172,10 +172,63 @@ spec = importlib.util.spec_from_file_location("build_codes", ROOT / "scripts/bui
 build = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build)
 for name in html_files:
+    if name == "404.html":
+        continue
     text = read(name)
-    if "codes:" in text:
-        check(build.process(text) == text,
-              f"{name}: generated content stale; run scripts/build-codes.py")
+    check(build.process(text, name) == text,
+          f"{name}: generated content stale; run scripts/build-codes.py")
+
+# --- AI-citation artifacts ---
+import xml.etree.ElementTree as ET
+for fname, path, _pr, pub in build.PAGES:
+    text = read(fname) or ""
+    check(re.search(rf'"datePublished"\s*:\s*"{pub}"', text) is not None,
+          f"{fname}: datePublished must be fixed {pub}")
+    check(re.search(rf'"dateModified"\s*:\s*"{latest}"', text) is not None,
+          f"{fname}: dateModified must be {latest}")
+    check("publishingPrinciples" in text and "https://noon-codes.com/how-we-check" in text,
+          f"{fname}: publishingPrinciples missing")
+    check('href="/how-we-check"' in text and 'href="/changes"' in text,
+          f"{fname}: footer links missing")
+    md = "index.md" if fname == "index.html" else fname.replace(".html", ".md")
+    check(read(md) is not None and latest in (read(md) or ""), f"{md}: missing/stale")
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
+        try:
+            json.loads(block)
+        except json.JSONDecodeError:
+            FAIL.append(f"{fname}: invalid JSON-LD")
+check(len(build.PAGES) == 22, "must be 22 pages")
+sm = ET.fromstring(sitemap)
+ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+urls = sm.findall("s:url", ns)
+check(len(urls) == 22, f"sitemap must have 22 urls, got {len(urls)}")
+for u in urls:
+    check(u.findtext("s:lastmod", namespaces=ns) == latest,
+          "sitemap lastmod must equal dateModified")
+robots = read("robots.txt") or ""
+for agent in ("meta-webindexer", "meta-externalfetcher"):
+    check(f"User-agent: {agent}\nAllow: /" in robots, f"robots: {agent} allow missing")
+check("User-agent: meta-externalagent\n\nDisallow: /" in robots,
+      "robots: meta-externalagent disallow must stay")
+feed = ET.fromstring(read("feed.xml") or "<rss/>")
+items = feed.findall("./channel/item")
+check(len(items) == len(CODES), f"feed items {len(items)} != codes {len(CODES)}")
+llms_full = read("llms-full.txt") or ""
+for code in ALL:
+    check(code in llms_full, f"llms-full.txt: {code} missing")
+check(latest in llms_full, "llms-full.txt: verified date missing")
+changes = json.loads(read("changes.json") or "{}")
+check(bool(changes.get("entries")) and set(changes.get("snapshot", {})) == set(ALL),
+      "changes.json: entries/snapshot incomplete")
+for c in CODES:
+    check(bool(c.get("listed_since")), f"{c['code']}: listed_since missing")
+check("مدرج منذ" in all_html and "مؤكد في" in all_html, "listed/confirmed lines missing")
+for name in ("changes.html", "how-we-check.html"):
+    text = read(name) or ""
+    title = re.search(r"<title>(.*?)</title>", text, re.S).group(1)
+    desc = re.search(r'name="description" content="([^"]+)"', text).group(1)
+    check(len(title) <= 60, f"{name}: title >60")
+    check(len(desc) < 160, f"{name}: meta description >=160")
 
 if FAIL:
     print(f"check-codes: {len(FAIL)} failure(s)")
