@@ -358,7 +358,53 @@ def process(text, fname=None):
         return f"{open_tag}{body}<!-- /codes:{kind} -->"
     # Replace markers first so counts/dates inside JSON-LD regenerate,
     # then strip the HTML comments from ld+json keeping the fresh value.
-    return fix_page_meta(strip_jsonld_comments(MARKER_RE.sub(repl, text)), fname)
+    return fix_verified_dates(
+        fix_page_meta(strip_jsonld_comments(MARKER_RE.sub(repl, text)), fname))
+
+
+# Historical regions whose dates are records, never verified-date stamps:
+# the /changes entry list and the /noon-offers weekly changelog.
+PROTECTED_RE = re.compile(
+    r"<!-- changes:list -->.*?<!-- /changes:list -->"
+    r'|<h2 id="changelog">.*?</ul>', re.S)
+AR_DATE_RE = r"\d{1,2} (?:" + "|".join(MONTHS) + r") \d{4}"
+
+
+def fix_verified_dates(text):
+    """Hand-written verified-date stamps outside generated markers
+    (quick answers, FAQ text, footers) track codes.json: any Arabic
+    date in an «آخر تحقق»/«موثقة» context becomes the latest verified
+    date. Historical regions, datePublished, listed_since («مدرج
+    منذ») and month-only titles («ديسمبر 2026») never match."""
+    latest_ar = ar_date(latest_verified())
+    stash = []
+
+    def protect(m):
+        stash.append(m.group(0))
+        return f"\x00{len(stash) - 1}\x00"
+
+    text = PROTECTED_RE.sub(protect, text)
+    text = re.sub(r"((?:آخر تحقق|موثقة)[^<>\n]{0,40}?)(" + AR_DATE_RE + r")",
+                  lambda m: m.group(1) + latest_ar, text)
+    for i, region in enumerate(stash):
+        text = text.replace(f"\x00{i}\x00", region)
+    return text
+
+
+def fix_text_files():
+    """ISO verified dates in machine/doc files track codes.json."""
+    latest = latest_verified()
+    for name in ("llms.txt", "README.md", "auth.md", "openapi.json"):
+        p = ROOT / name
+        if not p.exists():
+            continue
+        t = p.read_text(encoding="utf-8")
+        t = re.sub(r"((?:آخر تحقق|last verified on)[^0-9\n]{0,30})\d{4}-\d{2}-\d{2}",
+                   r"\g<1>" + latest, t)
+        if name == "openapi.json":  # verified-field example
+            t = re.sub(r'("verified"\s*:\s*\{[^}]*"example"\s*:\s*")\d{4}-\d{2}-\d{2}"',
+                       r"\g<1>" + latest + '"', t)
+        p.write_text(t, encoding="utf-8")
 
 
 def main(argv):
@@ -636,6 +682,7 @@ def gen_md():
 
 
 def gen_artifacts():
+    fix_text_files()
     update_changes()
     gen_sitemap()
     gen_llms_full()
