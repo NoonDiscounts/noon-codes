@@ -1,6 +1,12 @@
 {
   "entries": [
     {
+      "date": "2027-01-02",
+      "type": "daily-verification",
+      "code": null,
+      "detail": "تحقق يومي: الأكواد كلها اتأكدت"
+    },
+    {
       "date": "2027-01-01",
       "type": "daily-verification",
       "code": null,
@@ -92,7 +98,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "ZWR": {
       "store": "noon-egypt",
@@ -112,7 +118,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "HZ8": {
       "store": "noon-egypt",
@@ -132,7 +138,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "JDF": {
       "store": "noon-egypt",
@@ -152,7 +158,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "KLP": {
       "store": "noon-egypt",
@@ -172,7 +178,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "RZ700": {
       "store": "noon-egypt",
@@ -192,7 +198,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "PZ228": {
       "store": "noon-egypt",
@@ -212,7 +218,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "PZ240": {
       "store": "noon-egypt",
@@ -232,7 +238,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "PZ227": {
       "store": "noon-egypt",
@@ -252,7 +258,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "ZV148": {
       "store": "noon-ksa-uae",
@@ -281,7 +287,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "KRR143": {
       "store": "noon-ksa-uae",
@@ -310,7 +316,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "ZV124": {
       "store": "noon-ksa-uae",
@@ -348,7 +354,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "XFF10": {
       "store": "noon-gcc",
@@ -377,7 +383,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "XFF11": {
       "store": "noon-gcc",
@@ -406,7 +412,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "MP88": {
       "store": "noon-gcc",
@@ -435,7 +441,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "KHH15": {
       "store": "noon-gcc",
@@ -464,7 +470,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "KRR136": {
       "store": "noon-gcc",
@@ -493,7 +499,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "D67": {
       "store": "defacto",
@@ -513,7 +519,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "D32": {
       "store": "defacto",
@@ -533,7 +539,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "ACC20": {
       "store": "namshi",
@@ -562,7 +568,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "ERR30": {
       "store": "namshi",
@@ -591,7 +597,7 @@
           "min_order": null
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     },
     "PSE298": {
       "store": "mumzworld",
@@ -611,7 +617,7 @@
           "min_order": 200
         }
       },
-      "verified": "2027-01-01"
+      "verified": "2027-01-02"
     }
   }
 }
